@@ -204,7 +204,7 @@ describe("adminOrderText", () => {
       address: { text: "Amir Temur ko'chasi 5", entrance: "3-kirish, 2-qavat", landmark: "Bank yonida" },
       location: { lat: 41.315, lng: 69.245 },
       distanceKm: 0.9,
-      totals: computeTotals(testCafe, 54_000, "delivery", { deliverable: true, distanceKm: 0.9, fee: 8_000, tierIndex: 0 }),
+      totals: computeTotals(testCafe, 54_000, "delivery", { deliverable: true, distanceKm: 0.9, fee: 8_000 }),
     });
     const text = adminOrderText(o, testCafe);
     expect(text).toContain("Yetkazib berish");
@@ -222,7 +222,7 @@ describe("adminOrderText", () => {
       mode: "delivery",
       address: { text: "Manzil 1" },
       location: { lat: 41.315, lng: 69.245 },
-      totals: computeTotals(testCafe, 300_000, "delivery", { deliverable: true, distanceKm: 1, fee: 8_000, tierIndex: 0 }),
+      totals: computeTotals(testCafe, 300_000, "delivery", { deliverable: true, distanceKm: 1, fee: 8_000 }),
       lines: [line({ total: 300_000, qty: 10, unitPrice: 30_000 })],
     });
     expect(adminOrderText(o, testCafe)).toContain("bepul");

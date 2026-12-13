@@ -15,6 +15,8 @@ interface MapPickerProps {
   cafeEmoji: string;
   /** Yetkazish hududining to'g'ri chiziqdagi radiusi (km) */
   radiusKm: number;
+  /** Bepul yetkazish hududining to'g'ri chiziqdagi radiusi (km); 0 = ko'rsatilmaydi */
+  freeRadiusKm: number;
   zoom: number;
   onCenter: (p: LatLng) => void;
   onMoving: (moving: boolean) => void;
@@ -22,7 +24,17 @@ interface MapPickerProps {
 }
 
 /** Xarita: markazdagi pin joyni ko'rsatadi, foydalanuvchi xaritani suradi. (Leaflet + OpenStreetMap) */
-export default function MapPicker({ initial, cafe, cafeEmoji, radiusKm, zoom, onCenter, onMoving, onReady }: MapPickerProps) {
+export default function MapPicker({
+  initial,
+  cafe,
+  cafeEmoji,
+  radiusKm,
+  freeRadiusKm,
+  zoom,
+  onCenter,
+  onMoving,
+  onReady,
+}: MapPickerProps) {
   const host = useRef<HTMLDivElement>(null);
   const callbacks = useRef({ onCenter, onMoving, onReady });
 
@@ -53,6 +65,17 @@ export default function MapPicker({ initial, cafe, cafeEmoji, radiusKm, zoom, on
       fillOpacity: 0.07,
       interactive: false,
     }).addTo(map);
+    if (freeRadiusKm > 0) {
+      const ok = getComputedStyle(document.documentElement).getPropertyValue("--c-ok").trim() || "#1f7a46";
+      L.circle([cafe.lat, cafe.lng], {
+        radius: freeRadiusKm * 1000,
+        color: ok,
+        weight: 1.5,
+        fillColor: ok,
+        fillOpacity: 0.08,
+        interactive: false,
+      }).addTo(map);
+    }
     L.marker([cafe.lat, cafe.lng], {
       icon: L.divIcon({
         className: "",

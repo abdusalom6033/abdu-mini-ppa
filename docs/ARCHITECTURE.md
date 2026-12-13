@@ -27,7 +27,7 @@ Status is encoded in the buttons: `callback_data = o:<ok|go|dn|no>:<d|p>:<c|mw|m
 ## Client (`src/components`, `src/store`, `src/lib`)
 - Single page `/` loaded via `AppLoader` (`next/dynamic`, `ssr:false`) with a server-rendered `Splash`. Navigation is a "view stack" (`src/store/ui.ts`): views `menu | cart | checkout | success | orders`, each an absolute full-screen column with its own scroll container (so the menu scroll position survives). Bottom sheets: `product | info | map | slots` (drag to dismiss). Telegram's native BackButton maps 1:1 to the stack (`goBack()` closes a sheet first, else pops a view); the in-app back arrow is hidden inside Telegram.
 - Persisted stores (localStorage via `safeStorage`): cart `abdu-cart-v1`, checkout profile `abdu-checkout-v1` (name, phone, mode, payment, address, entrance, landmark, location; schedule and comment are not persisted), order history `abdu-orders-v1` (max 20), favorites `abdu-favorites-v1`.
-- Pure shared logic in `src/lib` (used by client and server): `pricing`, `geo` (haversine x road factor, tiers), `hours`, `datetime`, `money`, `phone`, `checkout-validation`, `open-label`.
+- Pure shared logic in `src/lib` (used by client and server): `pricing`, `geo` (haversine x road factor; per-km pricing with a free radius, or tiers), `hours`, `datetime`, `money`, `phone`, `checkout-validation`, `open-label`.
 - Keyboard: `useKeyboardOpen` hides bottom bars while a text field is focused, wires the keyboard's Next/Done key, and restores the bar when the viewport grows back (Android "back" closes the keyboard without blurring).
 - Layout: on screens wider than 480 px the app is a centered phone-width column (`.app-root` max-width) over an outer background; buttons never wrap (narrow phones hide the "so'm" suffix / chevron, see `Button.tsx`, `ProductSheet.tsx`).
 - Map tiles come from the public OpenStreetMap server (fine for a cafe's traffic; if usage grows, switch to a tile provider with an API key per OSM's tile usage policy).
@@ -42,7 +42,7 @@ Status is encoded in the buttons: `callback_data = o:<ok|go|dn|no>:<d|p>:<c|mw|m
 `BOT_TOKEN` (secret, owner sets in Vercel), `ADMIN_CHAT_ID`, `SETUP_KEY`, `PAYME_PROVIDER_TOKEN` (optional, secret), `CLICK_PROVIDER_TOKEN` (optional, secret), `APP_URL` (optional override of `VERCEL_PROJECT_PRODUCTION_URL`), `ORDER_RATE_LIMIT` (optional), `TELEGRAM_API_BASE` (tests only).
 
 ## Content
-- `src/data/config.ts`: cafe name, phone, address, coordinates, hours, delivery tiers, minimum order, scheduling, limits.
+- `src/data/config.ts`: cafe name, phone, address, coordinates, hours, delivery pricing, minimum order, scheduling, limits.
 - `src/data/menu.ts`: categories, items, size options, add-ons. Single source of truth for client and server (`menu-index.ts` is the lookup).
 - `src/data/labels.ts` and the components: Uzbek UI copy. `src/server/order-message.ts`: Telegram message texts.
 - `public/menu/`: photos (cached as immutable: rename the file when the photo changes).

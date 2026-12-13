@@ -41,9 +41,9 @@ Izohlar:
 - Git ulanishi borligi uchun odatda `VERCEL_TOKEN` kerak emas. Kerak bo'lsa: `VERCEL_TOKEN` haqiqiy qiymatini hech qachon chatga chiqarmang va faylga yozmang. Agar muhitda yo'q bo'lsa, foydalanuvchidan xavfsiz karta (`request_credential`, host `api.vercel.com`) orqali so'rang; shunda `VERCEL_TOKEN` ga soxta qiymat bering, haqiqiysini proxy qo'yadi. Deploy tugagach egasiga tokenni Vercel'da o'chirib (revoke) qo'yishni tavsiya qiling.
 
 ## Menyu va ma'lumotlarni o'zgartirish
-Egasi admin panelsiz ishlaydi: menyu, narx, ish vaqti, yetkazish pog'onalari o'zgarsa, u sizga yozadi. O'zgartiriladigan fayllar:
+Egasi admin panelsiz ishlaydi: menyu, narx, ish vaqti, yetkazish narxi o'zgarsa, u sizga yozadi. O'zgartiriladigan fayllar:
 - `src/data/menu.ts`: kategoriyalar, taomlar, o'lcham/qo'shimchalar (fayl boshidagi izohga qarang)
-- `src/data/config.ts`: kafe nomi, telefon, manzil, koordinata, ish vaqti, yetkazish pog'onalari, minimal buyurtma, limitlar
+- `src/data/config.ts`: kafe nomi, telefon, manzil, koordinata, ish vaqti, yetkazish narxi (`delivery.pricing`: bepul km, har km narxi, eng uzoq km), minimal buyurtma, limitlar
 - `public/menu/`: taom rasmlari (fayl nomini o'zgartirib yuklang, shunda keshda eskisi qolmaydi; `menu.ts` da `image: "/menu/nom-v2.webp"`)
 O'zgartirgach: `npm run check`, keyin deploy tartibi (push = production deploy).
 
@@ -63,15 +63,16 @@ O'zgartirgach: `npm run check`, keyin deploy tartibi (push = production deploy).
 - Commit xabarlarida va kodda model nomi yozilmaydi. PR faqat egasi so'ragandagina ochiladi.
 
 ## Holat
-Ilova qurilgan va sinalgan: `npm run check` yashil (15 fayl, 211 unit test), `npm run e2e` yashil (37 sinov; e2e haqiqiy menyudagi taomlarga bog'langan: Sezar, Grek salati, Osh, Barra go'sht, Bulyon. Menyu o'zgarsa e2e ni ham moslang).
+Ilova qurilgan va sinalgan: `npm run check` yashil (15 fayl, 218 unit test), `npm run e2e` yashil (37 sinov; e2e haqiqiy menyudagi taomlarga bog'langan: Sezar, Grek salati, Osh, Barra go'sht, Bulyon. Menyu o'zgarsa e2e ni ham moslang. Sinov nuqtalari kafe koordinatasiga nisbatan olinadi, lekin yetkazish narxlari (2 km bepul, har km 3 000) e2e da yozilgan: `config.ts` dagi narx o'zgarsa `e2e/flows.cjs` dagi summalarni ham moslang).
 
 Production'da ishlayapti: https://abdu-mini-ppa.vercel.app. Egasi Vercel'da `BOT_TOKEN` va `ADMIN_CHAT_ID` ni kiritgan (`/api/health`: `botToken`, `adminChatId`, `ordersEnabled` = true). Birinchi `BOT_TOKEN` noto'g'ri edi (build logida `getMe: 401`), almashtirilgach qayta deploy qilindi; botning `/start` ga javobi egasi tomonidan hali tasdiqlanmagan.
 
-Menyu: "Gilos" restoranining qog'oz menyusidan (rasmlardan) kiritilgan, 35 taom, 4 bo'lim; narxlar qog'oz yorliqdagi yangi narx. Taomlarda hozircha emoji (rasm yo'q).
+Menyu: "Gilos" restoranining qog'oz menyusidan (rasmlardan) kiritilgan, 35 taom, 4 bo'lim; narxlar qog'oz yorliqdagi yangi narx, egasi tasdiqlagan. Taomlarda hozircha emoji (rasm yo'q). Ish vaqti (har kuni 09:00-22:00) egasi tasdiqlagan.
+
+Yetkazish: egasi aytgandek masofaga qarab (yaqin atrofga bepul, keyin har km uchun), summaga qarab bepul yetkazish yo'q (`freeFrom: null`). Menyudagi "Обслуживание 10%" yetkazish/olib ketishga qo'shilmaydi.
 
 Navbatdagi qadamlar (egasidan kutilmoqda):
-1. Narxlarni tasdiqlash: Manti 12 000 (1 dona?), Qovurilgan pelmeni 12 000 (dona/porsiya?), No'xat sho'rak 300 000, Moshkichiri 150 000.
-2. Menyudagi "Обслуживание 10%": yetkazish/olib ketishga qo'shilsinmi (hozir yo'q; qo'shilsa narx hisobi va xabarlarni o'zgartirish kerak).
-3. `src/data/config.ts`: telefon, manzil, koordinata, ish vaqti, yetkazish narxlari/minimal summa hali NAMUNA.
-4. "Mashhur" taomlar ro'yxati (hozir: Sho'rva, Lag'mon, Osh, Qozon kabob, Manti, Sezar).
-5. Bot nomi ("cake"), rasmi va tavsifi BotFather'da egasi tomonidan o'zgartiriladi (tavsif faqat bo'sh bo'lsa avtomatik yoziladi).
+1. Restoranning aniq koordinatasi: `config.ts` dagi `location` hali Toshkent (NAMUNA), shuning uchun Samarqanddan yetkazishga buyurtma "juda uzoq" deb rad etiladi. ENG MUHIM.
+2. Yetkazish raqamlari: necha km gacha bepul, har km necha so'm, eng uzoq necha km, minimal buyurtma (hozir NAMUNA: 2 km, 3 000, 15 km, 50 000).
+3. "Mashhur" taomlar ro'yxati (hozir: Sho'rva, Lag'mon, Osh, Qozon kabob, Manti, Sezar).
+4. Bot nomi ("cake"), rasmi va tavsifi BotFather'da egasi tomonidan o'zgartiriladi (tavsif faqat bo'sh bo'lsa avtomatik yoziladi).

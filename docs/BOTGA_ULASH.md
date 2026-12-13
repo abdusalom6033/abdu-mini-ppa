@@ -44,8 +44,8 @@ Quyidagilarni Claude'ga yozing (bilmaganini bo'sh qoldirsangiz bo'ladi):
 - Manzil
 - Kafening aniq joyi (koordinata): Telegram yoki Google Maps'da kafe joyini oching, belgini bosib turing, chiqqan ikkita raqamni (masalan `41.3110, 69.2405`) yuboring. Yoki Google Maps havolasini yuboring.
 - Ish vaqti (har kun yoki kunlar bo'yicha)
-- Yetkazib berish narxlari masofaga qarab (masalan: 2 km gacha 8 000, 4 km gacha 12 000, 6 km gacha 18 000), eng uzoq masofa
-- Minimal buyurtma summasi (yetkazishda) va qancha summadan boshlab yetkazish bepul
+- Yetkazib berish narxi masofaga qarab (masalan: 2 km gacha bepul, keyin har km uchun 3 000 so'm), eng uzoq masofa
+- Minimal buyurtma summasi (yetkazishda); xohlasangiz, qancha summadan boshlab yetkazish bepul
 - Yetkazish va olib ketishga tayyorlash vaqti (masalan 40-60 daqiqa)
 - Oldindan buyurtma qilinadigan taomlar (masalan tort: kamida 24 soat oldin)
 
@@ -184,7 +184,7 @@ Siz faqat Claude'ga yozasiz. Masalan:
 - "Yangi taom qo'sh: Norin, 45 000, Ikkinchi taomlarga"
 - "Manti bugun tugadi" (u menyuda "tugagan" deb ko'rinadi)
 - "Yakshanba kuni 10:00 dan 20:00 gacha ishlaymiz"
-- "Yetkazib berish 6 km emas, 8 km gacha bo'lsin"
+- "3 km gacha yetkazish bepul bo'lsin, keyin har km 4 000"
 
 Claude o'zgartiradi, tekshiradi va qayta joylashtiradi. Odatda bir necha daqiqa oladi.
 

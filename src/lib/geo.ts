@@ -31,21 +31,48 @@ export function roadDistanceKm(cafe: CafeConfig, to: LatLng): number {
 }
 
 export function maxDeliveryKm(cafe: CafeConfig): number {
-  return cafe.delivery.tiers.reduce((max, t) => Math.max(max, t.upToKm), 0);
+  const p = cafe.delivery.pricing;
+  if (p.kind === "perKm") return p.maxKm;
+  return p.tiers.reduce((max, t) => Math.max(max, t.upToKm), 0);
+}
+
+/** Shu masofagacha yetkazish bepul (0 = bepul zona yo'q) */
+export function freeDeliveryKm(cafe: CafeConfig): number {
+  const p = cafe.delivery.pricing;
+  if (p.kind === "perKm") return p.freeKm;
+  const sorted = [...p.tiers].sort((a, b) => a.upToKm - b.upToKm);
+  let km = 0;
+  for (const t of sorted) {
+    if (t.fee !== 0) break;
+    km = t.upToKm;
+  }
+  return km;
 }
 
 export type DeliveryQuote =
-  | { deliverable: true; distanceKm: number; fee: number; tierIndex: number }
+  | { deliverable: true; distanceKm: number; fee: number }
   | { deliverable: false; distanceKm: number; maxKm: number };
+
+/** Masofa (km) uchun yetkazish narxi; null = bu masofaga yetkazilmaydi */
+export function deliveryFeeFor(cafe: CafeConfig, distanceKm: number): number | null {
+  const p = cafe.delivery.pricing;
+  if (p.kind === "perKm") {
+    if (distanceKm > p.maxKm) return null;
+    // 0.1 km aniqlikda butun sonlar bilan hisoblanadi (3 - 2 = 1.0000000002 kabi xatolar bo'lmasin)
+    const overTenths = Math.round((distanceKm - p.freeKm) * 10);
+    if (overTenths <= 0) return 0;
+    return Math.ceil(overTenths / 10) * p.perKm;
+  }
+  const tier = [...p.tiers].sort((a, b) => a.upToKm - b.upToKm).find((t) => distanceKm <= t.upToKm);
+  return tier ? tier.fee : null;
+}
 
 /** Mijoz nuqtasi uchun yetkazish narxi yoki "yetkazib bo'lmaydi" */
 export function quoteDelivery(cafe: CafeConfig, to: LatLng): DeliveryQuote {
   const distanceKm = roadDistanceKm(cafe, to);
-  const tiers = [...cafe.delivery.tiers].sort((a, b) => a.upToKm - b.upToKm);
-  const tierIndex = tiers.findIndex((t) => distanceKm <= t.upToKm);
-  const tier = tiers[tierIndex];
-  if (!tier) return { deliverable: false, distanceKm, maxKm: maxDeliveryKm(cafe) };
-  return { deliverable: true, distanceKm, fee: tier.fee, tierIndex };
+  const fee = deliveryFeeFor(cafe, distanceKm);
+  if (fee === null) return { deliverable: false, distanceKm, maxKm: maxDeliveryKm(cafe) };
+  return { deliverable: true, distanceKm, fee };
 }
 
 export interface Totals {

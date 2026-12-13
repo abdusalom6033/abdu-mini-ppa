@@ -89,6 +89,16 @@ export interface DeliveryTier {
   fee: number;
 }
 
+/**
+ * Yetkazish narxi qanday hisoblanadi:
+ * - "perKm": freeKm gacha bepul, undan keyin boshlangan har km uchun perKm so'm; maxKm dan uzoqqa yetkazilmaydi.
+ *   Masalan freeKm 2, perKm 3 000: 2 km gacha 0, 2.5 km 3 000, 3.4 km 6 000.
+ * - "tiers": pog'onali (0-2 km: 8 000, 2-4 km: 12 000 ...); oxirgi pog'onadan uzoqqa yetkazilmaydi.
+ */
+export type DeliveryPricing =
+  | { kind: "perKm"; freeKm: number; perKm: number; maxKm: number }
+  | { kind: "tiers"; tiers: DeliveryTier[] };
+
 export interface CafeConfig {
   name: string;
   tagline: string;
@@ -105,7 +115,7 @@ export interface CafeConfig {
   hours: Record<Weekday, DayHours | null>;
   delivery: {
     enabled: boolean;
-    tiers: DeliveryTier[];
+    pricing: DeliveryPricing;
     /** To'g'ri chiziq masofasini yo'l masofasiga aylantirish koeffitsienti */
     roadFactor: number;
     /** Shu summadan oshsa yetkazish bepul. null = hech qachon bepul emas */

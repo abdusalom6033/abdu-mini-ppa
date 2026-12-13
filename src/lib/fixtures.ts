@@ -21,11 +21,14 @@ export const testCafe: CafeConfig = {
   },
   delivery: {
     enabled: true,
-    tiers: [
-      { upToKm: 2, fee: 8_000 },
-      { upToKm: 4, fee: 12_000 },
-      { upToKm: 6, fee: 18_000 },
-    ],
+    pricing: {
+      kind: "tiers",
+      tiers: [
+        { upToKm: 2, fee: 8_000 },
+        { upToKm: 4, fee: 12_000 },
+        { upToKm: 6, fee: 18_000 },
+      ],
+    },
     roadFactor: 1.3,
     freeFrom: 250_000,
     minOrder: 50_000,

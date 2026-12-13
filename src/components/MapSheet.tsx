@@ -5,7 +5,7 @@ import { Loader2, LocateFixed, TriangleAlert, Truck } from "lucide-react";
 import { useRef, useState } from "react";
 import { cafe } from "@/data/config";
 import { useCartPricing } from "@/hooks/useCartPricing";
-import { computeTotals, maxDeliveryKm, quoteDelivery } from "@/lib/geo";
+import { computeTotals, freeDeliveryKm, maxDeliveryKm, quoteDelivery } from "@/lib/geo";
 import { formatSom } from "@/lib/money";
 import { getDeviceLocation, haptic } from "@/lib/tg";
 import type { LatLng } from "@/lib/types";
@@ -22,6 +22,7 @@ const MapPicker = dynamic(() => import("./MapPicker"), {
 });
 
 const DELIVERY_RADIUS_KM = maxDeliveryKm(cafe) / cafe.delivery.roadFactor;
+const FREE_KM = freeDeliveryKm(cafe);
 
 /** Yetkazish joyini xaritadan belgilash */
 export function MapSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -78,7 +79,9 @@ export function MapSheet({ open, onClose }: { open: boolean; onClose: () => void
                   {quote.distanceKm} km ·{" "}
                   {totals.freeDelivery || totals.deliveryFee === 0 ? "yetkazish bepul 🎉" : `yetkazish ${formatSom(totals.deliveryFee)}`}
                 </p>
-                <p className="text-[12.5px] leading-[17px] text-mute">Kafedan taxminiy yo&apos;l masofasi</p>
+                <p className="text-[12.5px] leading-[17px] text-mute">
+                  Kafedan taxminiy yo&apos;l masofasi{FREE_KM > 0 ? ` · ${FREE_KM} km gacha bepul` : ""}
+                </p>
               </div>
             </div>
           ) : (
@@ -102,6 +105,7 @@ export function MapSheet({ open, onClose }: { open: boolean; onClose: () => void
           cafe={cafe.location}
           cafeEmoji={cafe.emoji}
           radiusKm={DELIVERY_RADIUS_KM}
+          freeRadiusKm={FREE_KM / cafe.delivery.roadFactor}
           zoom={saved ? 17 : 14}
           onCenter={setCenter}
           onMoving={(m) => {

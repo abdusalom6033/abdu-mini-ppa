@@ -12,6 +12,21 @@ const PORT = 3100;
 const MOCK_PORT = 8787;
 const BASE = `http://127.0.0.1:${PORT}`;
 
+/** Kafe koordinatasi src/data/config.ts dan: kafe joyi o'zgarsa ham sinov nuqtalari unga nisbatan qoladi */
+function readCafeLocation() {
+  const src = require("node:fs").readFileSync(path.join(ROOT, "src/data/config.ts"), "utf8");
+  const m = src.match(/location:\s*\{\s*lat:\s*(-?[\d.]+),\s*lng:\s*(-?[\d.]+)\s*\}/);
+  if (!m) throw new Error("src/data/config.ts da location topilmadi");
+  return { lat: Number(m[1]), lng: Number(m[2]) };
+}
+const CAFE_LOCATION = readCafeLocation();
+/** Kafedan shimolga to'g'ri chiziqda `km` uzoqlikdagi nuqta (yo'l masofasi = km x roadFactor) */
+function pointNorthKm(km) {
+  return { lat: Number((CAFE_LOCATION.lat + km / 111.195).toFixed(6)), lng: CAFE_LOCATION.lng };
+}
+/** Soxta GPS shu joyni beradi: kafedan 2.6 km, yo'l bo'yicha ~3.4 km */
+const GPS_POINT = pointNorthKm(2.6);
+
 function signInitData(user, authDate = Math.floor(Date.now() / 1000)) {
   const params = new URLSearchParams({ auth_date: String(authDate), user: JSON.stringify(user) });
   const dcs = [...params.entries()]
@@ -111,7 +126,7 @@ async function openApp(browser, opts = {}) {
       const initData = inTelegram ? signInitData(user, opts.authDate) : "";
       return route.fulfill({
         contentType: "application/javascript",
-        body: `(${mockWebApp.toString()})(${JSON.stringify({ initData, user: inTelegram ? user : undefined, scheme })});`,
+        body: `(${mockWebApp.toString()})(${JSON.stringify({ initData, user: inTelegram ? user : undefined, scheme, gps: GPS_POINT })});`,
       });
     }
     if (url.includes("tile.openstreetmap.org")) return route.fulfill({ contentType: "image/png", body: TILE_PNG });
@@ -195,7 +210,7 @@ function mockWebApp(cfg) {
           cb && cb();
         },
         getLocation(cb) {
-          cb({ latitude: 41.3155, longitude: 69.2455 });
+          cb({ latitude: cfg.gps.lat, longitude: cfg.gps.lng });
         },
       },
     },
@@ -207,4 +222,4 @@ async function launch() {
   return chromium.launch();
 }
 
-module.exports = { startStack, openApp, launch, BASE, BOT_TOKEN, ADMIN_CHAT_ID, signInitData, webhookSecret };
+module.exports = { startStack, openApp, launch, BASE, BOT_TOKEN, ADMIN_CHAT_ID, signInitData, webhookSecret, pointNorthKm, GPS_POINT };

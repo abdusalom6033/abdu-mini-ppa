@@ -19,7 +19,7 @@ npm run e2e       # to'liq sinov (avval npm run build)
 
 ## Ma'lumotlarni o'zgartirish
 
-- `src/data/config.ts`: kafe nomi, telefon, manzil, koordinata, ish vaqti, yetkazish pog'onalari
+- `src/data/config.ts`: kafe nomi, telefon, manzil, koordinata, ish vaqti, yetkazish narxi (masofaga qarab)
 - `src/data/menu.ts`: kategoriyalar, taomlar, o'lcham va qo'shimchalar
 - `public/menu/`: taom rasmlari
 

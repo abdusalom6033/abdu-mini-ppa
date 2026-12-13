@@ -6,12 +6,13 @@ import { cafe } from "@/data/config";
 import { useNow } from "@/hooks/useNow";
 import { cn } from "@/lib/cn";
 import { WEEKDAY_NAMES } from "@/lib/datetime";
+import { maxDeliveryKm } from "@/lib/geo";
 import { getOpenStatus, toLocal } from "@/lib/hours";
 import { formatSom } from "@/lib/money";
 import { describeStatus } from "@/lib/open-label";
 import { formatUzPhone } from "@/lib/phone";
 import { haptic, openExternal } from "@/lib/tg";
-import type { DayHours, Weekday } from "@/lib/types";
+import type { DayHours, DeliveryPricing, Weekday } from "@/lib/types";
 import { useTheme, type ThemeMode } from "@/store/theme";
 import { useUi } from "@/store/ui";
 import { InstagramIcon, TelegramIcon } from "./ui/Icons";
@@ -72,8 +73,7 @@ export function InfoSheet({ open, onClose }: { open: boolean; onClose: () => voi
   const first = cafe.hours[WEEK[0] ?? 1];
   const uniform = WEEK.every((d) => hoursText(cafe.hours[d]) === hoursText(first));
 
-  const sortedTiers = [...cafe.delivery.tiers].sort((a, b) => a.upToKm - b.upToKm);
-  const tiers = sortedTiers.map((t, i) => ({ range: `${sortedTiers[i - 1]?.upToKm ?? 0}–${t.upToKm} km`, fee: t.fee }));
+  const priceRows = deliveryPriceRows(cafe.delivery.pricing);
 
   return (
     <Sheet open={open} onClose={onClose} label={`${cafe.name}: ma'lumot`} title={cafe.name}>
@@ -138,14 +138,15 @@ export function InfoSheet({ open, onClose }: { open: boolean; onClose: () => voi
               <Truck className="size-5 text-accent" aria-hidden /> Yetkazib berish
             </h3>
             <div className="divide-y divide-line overflow-hidden rounded-2xl bg-fill">
-              {tiers.map((t) => (
-                <div key={t.range} className="flex items-center justify-between px-4 py-2.5 text-[14.5px]">
-                  <span className="font-semibold">{t.range}</span>
-                  <span className="font-bold tabular-nums">{formatSom(t.fee)}</span>
+              {priceRows.map((r) => (
+                <div key={r.range} className="flex items-center justify-between px-4 py-2.5 text-[14.5px]">
+                  <span className="font-semibold">{r.range}</span>
+                  <span className={cn("font-bold tabular-nums", r.free && "text-ok")}>{r.price}</span>
                 </div>
               ))}
             </div>
             <ul className="mt-3 space-y-1 text-[13.5px] leading-5 text-mute">
+              <li>Masofa kafedan yo&apos;l bo&apos;yicha taxminan hisoblanadi. Eng uzoq: {maxDeliveryKm(cafe)} km</li>
               {cafe.delivery.minOrder > 0 ? <li>Minimal buyurtma: {formatSom(cafe.delivery.minOrder)}</li> : null}
               {cafe.delivery.freeFrom !== null ? <li>{formatSom(cafe.delivery.freeFrom)} dan yuqori buyurtmada yetkazish bepul</li> : null}
               <li>
@@ -193,4 +194,21 @@ export function InfoSheet({ open, onClose }: { open: boolean; onClose: () => voi
       </div>
     </Sheet>
   );
+}
+
+/** Ma'lumot oynasidagi yetkazish narxlari jadvali */
+function deliveryPriceRows(pricing: DeliveryPricing): { range: string; price: string; free: boolean }[] {
+  const fee = (n: number) => ({ price: n === 0 ? "Bepul" : formatSom(n), free: n === 0 });
+  if (pricing.kind === "perKm") {
+    const rows = [];
+    if (pricing.freeKm > 0) rows.push({ range: `${pricing.freeKm} km gacha`, ...fee(0) });
+    rows.push({
+      range: pricing.freeKm > 0 ? `${pricing.freeKm} km dan keyin` : "Har km",
+      price: `har km ${formatSom(pricing.perKm)}`,
+      free: false,
+    });
+    return rows;
+  }
+  const sorted = [...pricing.tiers].sort((a, b) => a.upToKm - b.upToKm);
+  return sorted.map((t, i) => ({ range: `${sorted[i - 1]?.upToKm ?? 0}–${t.upToKm} km`, ...fee(t.fee) }));
 }

@@ -13,7 +13,7 @@ Egasi dasturlashdan mutlaqo xabarsiz. U bilan doim o'zbek tilida (lotin), oddiy 
 | Yo'nalish | Ovqat / kafe buyurtmasi |
 | Til | Faqat o'zbekcha (lotin). Barcha matnlar bitta faylda turadi, keyin boshqa til qo'shish oson bo'lsin |
 | Buyurtma turi | Yetkazib berish + Olib ketish. Zalda (stol raqami) YO'Q |
-| Yetkazish narxi | Masofaga qarab, pog'onali (masalan 0-2 km: 8 000). Kafe koordinatasidan mijoz lokatsiyasigacha hisoblanadi. Yetkazishda mijoz lokatsiyasi majburiy |
+| Yetkazish narxi | Masofaga qarab: yaqin atrofga bepul, keyin har km uchun narx (masalan 2 km gacha bepul, keyin har km 3 000). Pog'onali narx ham qo'llab-quvvatlanadi. Kafe koordinatasidan mijoz lokatsiyasigacha hisoblanadi. Yetkazishda mijoz lokatsiyasi majburiy |
 | To'lov | Naqd + karta. Karta: Telegram Payments orqali Payme va/yoki Click (BotFather'dan provider token). Token bo'lmasa karta tugmasi yashirin, faqat naqd |
 | Boshqaruv | Admin panel YO'Q, baza YO'Q. Buyurtma egasiga Telegram'da keladi, xabar ostidagi tugmalar bilan holat o'zgaradi, mijozga avtomatik xabar boradi. Menyuni o'zgartirish kerak bo'lsa, egasi Claude'ga yozadi |
 | Qo'shimcha imkoniyatlar | Taom o'lchamlari va qo'shimchalari; vaqtga buyurtma (hozir yoki belgilangan vaqt) |
@@ -35,7 +35,7 @@ Kalitlar hech qachon chatga yozdirilmaydi, repoga yozilmaydi, konsolga chiqarilm
 - Vercel hisobi va token (xavfsiz karta orqali)
 - Telegram bot (BotFather), bot username
 - Egasining Telegram ID raqami (buyurtmalar shu yerga keladi)
-- Kafe: nomi, telefon, manzil, aniq koordinata, ish vaqti, minimal buyurtma, yetkazish pog'onalari, bepul yetkazish chegarasi, yetkazish va tayyorlash vaqti
+- Kafe: nomi, telefon, manzil, aniq koordinata, ish vaqti, minimal buyurtma, yetkazish narxi (bepul km, har km narxi, eng uzoq km), bepul yetkazish chegarasi (ixtiyoriy), yetkazish va tayyorlash vaqti
 - Menyu: kategoriyalar, taomlar, tavsif, narx, o'lcham va qo'shimchalar, rasmlar (ixtiyoriy)
 - Payme / Click provider token (ixtiyoriy, keyinroq ham bo'ladi)
 - Logotip va brend rangi (ixtiyoriy)
