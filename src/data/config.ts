@@ -10,9 +10,9 @@ function everyDay(hours: DayHours | null): Record<Weekday, DayHours | null> {
  * Claude'ga yozadi va shu fayl yangilanadi.
  *
  * Nom, telefon, manzil va ijtimoiy tarmoqlar Gilos restoranining ochiq sahifasidan (Instagram @gilos.cafe).
- * Ish vaqti egasi tomonidan tasdiqlangan.
- * DIQQAT: koordinata (location) hali NAMUNA (Toshkent). Yetkazish tartibi egasi aytgandek (yaqin atrofga bepul,
- * keyin har km uchun), lekin raqamlar (freeKm, perKm, maxKm, minOrder) hali NAMUNA.
+ * Ish vaqti va koordinata (Google Maps, Navro'zi 187B) egasi tomonidan berilgan.
+ * Yetkazish tartibi egasi aytgandek (yaqin atrofga bepul, keyin har km uchun),
+ * lekin raqamlar (freeKm, perKm, maxKm, minOrder) hali NAMUNA.
  */
 export const cafe: CafeConfig = {
   name: "Gilos",
@@ -20,9 +20,9 @@ export const cafe: CafeConfig = {
   emoji: "🍒",
   phone: "+998976116644",
   address: "Samarqand sh., Navro'zi ko'chasi, 187B (mo'ljal: Vokzal, Kishmishka)",
-  location: { lat: 41.311081, lng: 69.240562 },
+  location: { lat: 39.682322, lng: 66.924203 },
   botUsername: "sweet_cakesdd_bot",
-  utcOffsetMinutes: 300, // Toshkent: UTC+5, yozgi/qishki vaqt yo'q
+  utcOffsetMinutes: 300, // O'zbekiston (Samarqand ham): UTC+5, yozgi/qishki vaqt yo'q
   hours: everyDay({ open: "09:00", close: "22:00" }),
   delivery: {
     enabled: true,

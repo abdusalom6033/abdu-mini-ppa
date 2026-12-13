@@ -67,12 +67,11 @@ Ilova qurilgan va sinalgan: `npm run check` yashil (15 fayl, 218 unit test), `np
 
 Production'da ishlayapti: https://abdu-mini-ppa.vercel.app. Egasi Vercel'da `BOT_TOKEN` va `ADMIN_CHAT_ID` ni kiritgan (`/api/health`: `botToken`, `adminChatId`, `ordersEnabled` = true). Birinchi `BOT_TOKEN` noto'g'ri edi (build logida `getMe: 401`), almashtirilgach qayta deploy qilindi; botning `/start` ga javobi egasi tomonidan hali tasdiqlanmagan.
 
-Menyu: "Gilos" restoranining qog'oz menyusidan (rasmlardan) kiritilgan, 35 taom, 4 bo'lim; narxlar qog'oz yorliqdagi yangi narx, egasi tasdiqlagan. Taomlarda hozircha emoji (rasm yo'q). Ish vaqti (har kuni 09:00-22:00) egasi tasdiqlagan.
+Menyu: "Gilos" restoranining qog'oz menyusidan (rasmlardan) kiritilgan, 35 taom, 4 bo'lim; narxlar qog'oz yorliqdagi yangi narx, egasi tasdiqlagan. Taomlarda hozircha emoji (rasm yo'q). Ish vaqti (har kuni 09:00-22:00) egasi tasdiqlagan. Koordinata (39.682322, 66.924203; Samarqand, Navro'zi 187B) egasi Google Maps'dan yuborgan.
 
 Yetkazish: egasi aytgandek masofaga qarab (yaqin atrofga bepul, keyin har km uchun), summaga qarab bepul yetkazish yo'q (`freeFrom: null`). Menyudagi "Обслуживание 10%" yetkazish/olib ketishga qo'shilmaydi.
 
 Navbatdagi qadamlar (egasidan kutilmoqda):
-1. Restoranning aniq koordinatasi: `config.ts` dagi `location` hali Toshkent (NAMUNA), shuning uchun Samarqanddan yetkazishga buyurtma "juda uzoq" deb rad etiladi. ENG MUHIM.
-2. Yetkazish raqamlari: necha km gacha bepul, har km necha so'm, eng uzoq necha km, minimal buyurtma (hozir NAMUNA: 2 km, 3 000, 15 km, 50 000).
-3. "Mashhur" taomlar ro'yxati (hozir: Sho'rva, Lag'mon, Osh, Qozon kabob, Manti, Sezar).
-4. Bot nomi ("cake"), rasmi va tavsifi BotFather'da egasi tomonidan o'zgartiriladi (tavsif faqat bo'sh bo'lsa avtomatik yoziladi).
+1. Yetkazish raqamlari: necha km gacha bepul, har km necha so'm, eng uzoq necha km, minimal buyurtma (hozir NAMUNA: 2 km, 3 000, 15 km, 50 000).
+2. "Mashhur" taomlar ro'yxati (hozir: Sho'rva, Lag'mon, Osh, Qozon kabob, Manti, Sezar).
+3. Bot nomi ("cake"), rasmi va tavsifi BotFather'da egasi tomonidan o'zgartiriladi (tavsif faqat bo'sh bo'lsa avtomatik yoziladi).
