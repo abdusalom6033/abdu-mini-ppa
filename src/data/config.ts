@@ -9,15 +9,15 @@ function everyDay(hours: DayHours | null): Record<Weekday, DayHours | null> {
  * Kafe sozlamalari. Kafe egasi o'zgartirmoqchi bo'lsa (ish vaqti, narxlar, telefon...),
  * Claude'ga yozadi va shu fayl yangilanadi.
  *
- * DIQQAT: nom Gilos restoraniniki; telefon, manzil, koordinata, ish vaqti va yetkazish hali NAMUNA
- * (egasi yuborgach almashtiriladi).
+ * Nom, telefon, manzil va ijtimoiy tarmoqlar Gilos restoranining ochiq sahifasidan (Instagram @gilos.cafe).
+ * DIQQAT: koordinata (location), ish vaqti va yetkazish hali NAMUNA (egasi yuborgach almashtiriladi).
  */
 export const cafe: CafeConfig = {
   name: "Gilos",
-  tagline: "Milliy taomlar va salatlar",
+  tagline: "Milliy va Yevropa taomlari",
   emoji: "🍒",
-  phone: "+998901234567",
-  address: "Toshkent shahri, Amir Temur shoh ko'chasi",
+  phone: "+998976116644",
+  address: "Samarqand sh., Navro'zi ko'chasi, 187B (mo'ljal: Vokzal, Kishmishka)",
   location: { lat: 41.311081, lng: 69.240562 },
   botUsername: "sweet_cakesdd_bot",
   utcOffsetMinutes: 300, // Toshkent: UTC+5, yozgi/qishki vaqt yo'q
@@ -44,5 +44,5 @@ export const cafe: CafeConfig = {
     closeBufferMinutes: 30,
   },
   limits: { maxLines: 30, maxQtyPerLine: 20, maxTotalQty: 60 },
-  social: {},
+  social: { instagram: "@gilos.cafe", telegram: "@gilos_cafe" },
 };

@@ -533,7 +533,7 @@ async function serverTests() {
     assert.deepEqual(labels(m1), ["✅ Qabul qilindi", "💵 Naqd pul", "🛍 Tayyor", "❌ Bekor qilish"]);
     stack.mock.clear();
     await postWebhook(callbackUpdate(order, cbOf(m1, "Tayyor"), { markup: m1 }));
-    assert.match(msgsTo(USER.id).at(-1).params.text, /Buyurtmangiz tayyor[\s\S]*Amir Temur/);
+    assert.match(msgsTo(USER.id).at(-1).params.text, /Buyurtmangiz tayyor[\s\S]*187B/);
     // rad etish
     stack.mock.clear();
     await postWebhook(callbackUpdate(order, cbOf(order.params.reply_markup, "Rad")));
