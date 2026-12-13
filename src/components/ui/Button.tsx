@@ -20,7 +20,7 @@ const VARIANTS: Record<Variant, string> = {
 };
 
 const SIZES: Record<Size, string> = {
-  lg: "h-[54px] rounded-2xl px-5 text-[16px]",
+  lg: "h-[54px] rounded-2xl px-4 text-[16px] min-[400px]:px-5 max-[339px]:text-[14px]",
   md: "h-11 rounded-[14px] px-4 text-[15px]",
   sm: "h-9 rounded-xl px-3 text-[14px]",
 };
@@ -32,7 +32,7 @@ export function Button({ variant = "primary", size = "lg", full, loading, classN
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       className={cn(
-        "inline-flex select-none items-center justify-center gap-2 font-bold transition-[transform,opacity,background-color] duration-150 active:scale-[0.98] disabled:opacity-55 disabled:shadow-none",
+        "inline-flex select-none items-center justify-center gap-2 whitespace-nowrap font-bold transition-[transform,opacity,background-color] duration-150 active:scale-[0.98] disabled:opacity-55 disabled:shadow-none",
         VARIANTS[variant],
         SIZES[size],
         full && "w-full",

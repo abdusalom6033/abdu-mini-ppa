@@ -6,7 +6,7 @@ import { cafe } from "@/data/config";
 import { menuIndex } from "@/data/menu-index";
 import { BADGE_LABEL, CART_LIMIT_MSG } from "@/data/labels";
 import { cn } from "@/lib/cn";
-import { formatSom, groupDigits } from "@/lib/money";
+import { groupDigits } from "@/lib/money";
 import { describeLead } from "@/lib/open-label";
 import { haptic } from "@/lib/tg";
 import type { MenuItem } from "@/lib/types";
@@ -112,7 +112,10 @@ function ProductSheetBody({ item, open, onClose }: { item: MenuItem; open: boole
                 <span className="opacity-60" aria-hidden>
                   ·
                 </span>
-                <span className="tabular-nums">{formatSom(total)}</span>
+                <span className="tabular-nums">
+                  {groupDigits(total)}
+                  <span className="max-[399px]:hidden">&nbsp;so&apos;m</span>
+                </span>
               </>
             )}
           </Button>

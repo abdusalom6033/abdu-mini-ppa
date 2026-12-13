@@ -559,7 +559,7 @@ export function CheckoutView() {
               ·
             </span>
             <span className="tabular-nums">{formatSom(totals.total)}</span>
-            {!submitting ? <ChevronRight className="-mr-1 size-5 opacity-70" aria-hidden /> : null}
+            {!submitting ? <ChevronRight className="-mr-1 size-5 opacity-70 max-[339px]:hidden" aria-hidden /> : null}
           </Button>
         )}
       </div>

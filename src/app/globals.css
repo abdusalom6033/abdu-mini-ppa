@@ -7,6 +7,7 @@
 :root {
   color-scheme: light;
   --c-bg: #fff8f1;
+  --c-outer: #f0e2d2;
   --c-surface: #ffffff;
   --c-fill: #f8ecdf;
   --c-ink: #2b1d14;
@@ -31,6 +32,7 @@
 [data-theme="dark"] {
   color-scheme: dark;
   --c-bg: #17110d;
+  --c-outer: #0c0806;
   --c-surface: #221913;
   --c-fill: #2d2219;
   --c-ink: #f7ebdd;
@@ -128,8 +130,22 @@
 .app-root {
   position: fixed;
   inset: 0;
+  /* Keng ekranda (planshet, kompyuter) ilova telefon kengligidagi ustun bo'lib o'rtada turadi */
+  margin-inline: auto;
+  max-width: 480px;
   overflow: hidden;
   background: var(--c-bg);
+}
+@media (min-width: 520px) {
+  html,
+  body {
+    background: var(--c-outer);
+  }
+  .app-root {
+    box-shadow:
+      0 0 0 1px var(--c-line),
+      0 24px 64px -24px rgb(40 20 8 / 35%);
+  }
 }
 
 .view {
