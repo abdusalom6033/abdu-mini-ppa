@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { cafe } from "@/data/config";
-import { runTelegramSetup } from "./setup";
+import { autoDescription, autoShortDescription, runTelegramSetup } from "./setup";
 import { TelegramError, type Bot } from "./telegram";
 
 /** Faqat `call` ishlatiladi: har bir metod uchun tayyor javob beradi va chaqiruvlarni yozadi */
@@ -54,6 +54,35 @@ describe("runTelegramSetup", () => {
     });
     const steps = await runTelegramSetup(opts(f.bot));
     expect(steps.every((s) => s.ok)).toBe(true);
+    expect(f.methods()).not.toContain("setMyShortDescription");
+    expect(f.methods()).not.toContain("setMyDescription");
+    expect(steps.at(-1)?.detail).toBe("mavjud tavsif saqlandi");
+  });
+
+  it("avval o'zi yozgan, lekin eskirgan tavsifni (eski kafe nomi) yangilaydi", async () => {
+    const old = { ...cafe, name: "Sweet Cakes", tagline: "Tort va shirinliklar" };
+    const f = fakeBot({
+      getMe: { id: 1, username: "kafe_bot" },
+      getMyShortDescription: { short_description: autoShortDescription(old) },
+      getMyDescription: { description: autoDescription(old) },
+    });
+    const steps = await runTelegramSetup(opts(f.bot));
+    expect(steps.at(-1)).toMatchObject({ ok: true, detail: "yozildi: qisqa tavsif, tavsif" });
+    const short = f.calls.find((c) => c.method === "setMyShortDescription")?.params?.short_description;
+    const long = f.calls.find((c) => c.method === "setMyDescription")?.params?.description;
+    expect(short).toBe(autoShortDescription(cafe));
+    expect(long).toBe(autoDescription(cafe));
+    expect(String(long)).toContain(cafe.name);
+    expect(String(long)).not.toContain("Sweet Cakes");
+  });
+
+  it("o'zi yozgan tavsif allaqachon to'g'ri bo'lsa qayta yozmaydi", async () => {
+    const f = fakeBot({
+      getMe: { id: 1, username: "kafe_bot" },
+      getMyShortDescription: { short_description: autoShortDescription(cafe) },
+      getMyDescription: { description: autoDescription(cafe) },
+    });
+    const steps = await runTelegramSetup(opts(f.bot));
     expect(f.methods()).not.toContain("setMyShortDescription");
     expect(f.methods()).not.toContain("setMyDescription");
     expect(steps.at(-1)?.detail).toBe("mavjud tavsif saqlandi");

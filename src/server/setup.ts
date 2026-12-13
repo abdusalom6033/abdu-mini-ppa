@@ -64,26 +64,44 @@ export async function runTelegramSetup(opts: {
   });
 
   await run(steps, "Bot tavsifi", async () => {
-    // Egasi BotFather'da o'zi yozgan tavsifni bosib ketmaymiz: faqat bo'sh bo'lsa to'ldiramiz.
+    // Egasi BotFather'da o'zi yozgan tavsifni bosib ketmaymiz: bo'sh bo'lsa yoki avval o'zimiz yozgan
+    // (lekin eskirgan, masalan kafe nomi o'zgargan) bo'lsagina yozamiz.
     const written: string[] = [];
-    const short = await bot.call<{ short_description?: string } | undefined>("getMyShortDescription");
-    if (!short?.short_description) {
-      await bot.call("setMyShortDescription", {
-        short_description: `${cafe.name}: ${cafe.tagline}. Buyurtma bering!`.slice(0, 120),
-      });
+    const wantShort = autoShortDescription(cafe);
+    const short = (await bot.call<{ short_description?: string } | undefined>("getMyShortDescription"))?.short_description ?? "";
+    if (!short || (isAutoShortDescription(short) && short !== wantShort)) {
+      await bot.call("setMyShortDescription", { short_description: wantShort });
       written.push("qisqa tavsif");
     }
-    const long = await bot.call<{ description?: string } | undefined>("getMyDescription");
-    if (!long?.description) {
-      await bot.call("setMyDescription", {
-        description:
-          `${cafe.name}: ${cafe.tagline}.\n\nMenyuni ko'ring, taom tanlang va buyurtmani bir necha bosishda bering. ` +
-          "Yetkazib berish va olib ketish mavjud.\n\nBoshlash uchun «Start» tugmasini bosing.",
-      });
+    const wantLong = autoDescription(cafe);
+    const long = (await bot.call<{ description?: string } | undefined>("getMyDescription"))?.description ?? "";
+    if (!long || (isAutoDescription(long) && long !== wantLong)) {
+      await bot.call("setMyDescription", { description: wantLong });
       written.push("tavsif");
     }
     return written.length > 0 ? `yozildi: ${written.join(", ")}` : "mavjud tavsif saqlandi";
   });
 
   return steps;
+}
+
+const SHORT_SUFFIX = ". Buyurtma bering!";
+const LONG_MIDDLE = "Menyuni ko'ring, taom tanlang va buyurtmani bir necha bosishda bering.";
+const LONG_SUFFIX = "Boshlash uchun «Start» tugmasini bosing.";
+
+export function autoShortDescription(cafe: CafeConfig): string {
+  return `${cafe.name}: ${cafe.tagline}${SHORT_SUFFIX}`.slice(0, 120);
+}
+
+export function autoDescription(cafe: CafeConfig): string {
+  return `${cafe.name}: ${cafe.tagline}.\n\n${LONG_MIDDLE} Yetkazib berish va olib ketish mavjud.\n\n${LONG_SUFFIX}`;
+}
+
+/** Bu qisqa tavsifni avval shu skript yozganmi (egasi yozgan bo'lsa false) */
+export function isAutoShortDescription(text: string): boolean {
+  return text.endsWith(SHORT_SUFFIX);
+}
+
+export function isAutoDescription(text: string): boolean {
+  return text.includes(LONG_MIDDLE) && text.endsWith(LONG_SUFFIX);
 }
