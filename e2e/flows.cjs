@@ -746,7 +746,7 @@ async function uiTests() {
 
   await test("minimal buyurtma summasi: yetkazishda ogohlantirish, olib ketishda yo'q", async () => {
     const { page, finish } = await boot();
-    await addFromCard(page, "Grek salati", 1);
+    await addFromCard(page, "Bulyon", 1); // 15 000 < 30 000
     await openCheckout(page);
     await page.getByText(/minimal buyurtma/i).first().waitFor();
     await page.getByRole("radio", { name: /Olib ketish/ }).click();

@@ -63,15 +63,15 @@ O'zgartirgach: `npm run check`, keyin deploy tartibi (push = production deploy).
 - Commit xabarlarida va kodda model nomi yozilmaydi. PR faqat egasi so'ragandagina ochiladi.
 
 ## Holat
-Ilova qurilgan va sinalgan: `npm run check` yashil (15 fayl, 218 unit test), `npm run e2e` yashil (37 sinov; e2e haqiqiy menyudagi taomlarga bog'langan: Sezar, Grek salati, Osh, Barra go'sht, Bulyon. Menyu o'zgarsa e2e ni ham moslang. Sinov nuqtalari kafe koordinatasiga nisbatan olinadi, lekin yetkazish narxlari (3 km bepul, har km 2 000) e2e da yozilgan: `config.ts` dagi narx o'zgarsa `e2e/flows.cjs` dagi summalarni ham moslang).
+Ilova qurilgan va sinalgan: `npm run check` yashil (15 fayl, 218 unit test), `npm run e2e` yashil (37 sinov; e2e haqiqiy menyudagi taomlarga bog'langan: Sezar, Grek salati, Osh, Barra go'sht, Bulyon (Bulyon 15 000 minimal summadan kichik bo'lishi kerak). Menyu o'zgarsa e2e ni ham moslang. Sinov nuqtalari kafe koordinatasiga nisbatan olinadi, lekin yetkazish narxlari (3 km bepul, har km 2 000) e2e da yozilgan: `config.ts` dagi narx o'zgarsa `e2e/flows.cjs` dagi summalarni ham moslang).
 
 Production'da ishlayapti: https://abdu-mini-ppa.vercel.app. Egasi Vercel'da `BOT_TOKEN` va `ADMIN_CHAT_ID` ni kiritgan (`/api/health`: `botToken`, `adminChatId`, `ordersEnabled` = true). Birinchi `BOT_TOKEN` noto'g'ri edi (build logida `getMe: 401`), almashtirilgach qayta deploy qilindi; botning `/start` ga javobi egasi tomonidan hali tasdiqlanmagan.
 
 Menyu: "Gilos" restoranining qog'oz menyusidan (rasmlardan) kiritilgan, 35 taom, 4 bo'lim; narxlar qog'oz yorliqdagi yangi narx, egasi tasdiqlagan. Taomlarda hozircha emoji (rasm yo'q). Ish vaqti (har kuni 09:00-22:00) egasi tasdiqlagan. Koordinata (39.682322, 66.924203; Samarqand, Navro'zi 187B) egasi Google Maps'dan yuborgan.
 
-Yetkazish: egasi aytgandek masofaga qarab: 3 km gacha bepul, keyin har km 2 000 so'm; summaga qarab bepul yetkazish yo'q (`freeFrom: null`). Menyudagi "Обслуживание 10%" yetkazish/olib ketishga qo'shilmaydi.
+Yetkazish: egasi aytgandek masofaga qarab: 3 km gacha bepul, keyin har km 2 000 so'm; summaga qarab bepul yetkazish yo'q (`freeFrom: null`). Minimal buyurtma (yetkazishda) 30 000 so'm, egasi aytgan. Menyudagi "Обслуживание 10%" yetkazish/olib ketishga qo'shilmaydi.
 
 Navbatdagi qadamlar (egasidan kutilmoqda):
-1. Yetkazish: eng uzoq necha km va minimal buyurtma summasi (hozir NAMUNA: 15 km, 50 000).
+1. Yetkazish: eng uzoq necha km (hozir NAMUNA: 15 km).
 2. "Mashhur" taomlar ro'yxati (hozir: Sho'rva, Lag'mon, Osh, Qozon kabob, Manti, Sezar).
 3. Bot nomi ("cake"), rasmi va tavsifi BotFather'da egasi tomonidan o'zgartiriladi (tavsif faqat bo'sh bo'lsa avtomatik yoziladi).
