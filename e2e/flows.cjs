@@ -71,7 +71,7 @@ function slotAt(daysAhead, hh = 15, mm = 0) {
 }
 
 const pickupOrder = (over = {}) => ({
-  lines: [line("tiramisu", 2)],
+  lines: [line("sezar", 2)],
   mode: "pickup",
   name: "Abdu Test",
   phone: "+998901234567",
@@ -251,15 +251,15 @@ async function serverTests() {
     const cases = [
       ["noma'lum taom", pickupOrder({ lines: [line("no-such-item", 1)] }), 422],
       ["hududdan tashqari", deliveryOrder({ location: FAR }), 422, "out_of_zone"],
-      ["minimal summa", deliveryOrder({ lines: [line("croissant", 1)] }), 422, "min_order"],
+      ["minimal summa", deliveryOrder({ lines: [line("bulyon", 1)] }), 422, "min_order"],
       ["yetkazishda joy yo'q", deliveryOrder({ location: undefined }), 422, "no_location"],
       ["yetkazishda manzil yo'q", deliveryOrder({ address: undefined }), 422, "no_address"],
-      ["tortni darrov", pickupOrder({ lines: [line("medovik", 1, { weight: "1" })], schedule: { type: "asap" } }), 422, "needs_lead"],
-      ["tort 24 soatdan kam oldin", pickupOrder({ lines: [line("medovik", 1, { weight: "1" })], schedule: { type: "time", at: slotAt(1, 9) } }), 422, "bad_time"],
       ["o'tgan vaqt", pickupOrder({ schedule: { type: "time", at: Date.now() - 3600_000 } }), 422, "bad_time"],
       ["Click yoqilmagan", pickupOrder({ payment: "click" }), 422, "payment_unavailable"],
       ["noto'g'ri telefon", pickupOrder({ phone: "12345" }), 422, "bad_phone"],
-      ["o'lcham tanlanmagan", pickupOrder({ lines: [line("medovik", 1, {})], schedule: { type: "time", at: slotAt(2) } }), 422],
+      // o'lcham/qo'shimchali taomlar va oldindan buyurtma (needs_lead) unit testlarda (place-order.test.ts, testMenu)
+      ["variantsiz taomga variant", pickupOrder({ lines: [line("osh", 1, { size: "big" })] }), 422],
+      ["noma'lum qo'shimcha", pickupOrder({ lines: [line("osh", 1, {}, ["cheese"])] }), 422],
     ];
     for (const [label, body, status, code] of cases) {
       const res = await postOrder(body);
@@ -272,11 +272,11 @@ async function serverTests() {
   });
 
   await test("/api/orders: narxni server hisoblaydi (mijoz narx yubora olmaydi)", async () => {
-    const body = { ...deliveryOrder({ lines: [line("medovik", 1, { weight: "2" }, ["text"])], schedule: { type: "time", at: slotAt(2) } }), total: 1, price: 1, deliveryFee: 0 };
+    const body = { ...deliveryOrder({ lines: [line("barra-gosht", 1), line("osh", 2)], schedule: { type: "time", at: slotAt(2) } }), total: 1, price: 1, deliveryFee: 0 };
     const res = await postOrder(body);
     assert.equal(res.status, 200, JSON.stringify(res.json));
-    // Medovik 180 000 + 2 kg (+180 000) + yozuv (15 000); 250 000 dan oshgani uchun yetkazish bepul
-    assert.equal(res.json.total, 375_000);
+    // Barra go'sht 280 000 + 2 x Osh (100 000); 250 000 dan oshgani uchun yetkazish bepul
+    assert.equal(res.json.total, 380_000);
     assert.match(adminOrders()[0].params.text, /Yetkazish \(0\.8 km\): bepul/);
     assert.match(res.json.orderNo, /^[A-HJ-NP-Z2-9]{4}$/);
     assert.equal(res.json.dmAllowed, true);
@@ -285,14 +285,14 @@ async function serverTests() {
   await test("/api/orders: olib ketish, naqd. Kafega xabar + tugmalar, mijozga qabul xabari", async () => {
     const res = await postOrder(pickupOrder({ comment: "<b>shirin</b> bo'lsin" }));
     assert.equal(res.status, 200, JSON.stringify(res.json));
-    assert.equal(res.json.total, 72_000);
+    assert.equal(res.json.total, 76_000);
     const [order] = adminOrders();
     assert.ok(order, "kafe chatiga xabar yuborilmadi");
     const text = order.params.text;
     assert.match(text, new RegExp(`#${res.json.orderNo}`));
     assert.match(text, /Olib ketish/);
-    assert.match(text, /2 × Tiramisu — 72 000 so'm/);
-    assert.match(text, /JAMI: 72 000 so'm/);
+    assert.match(text, /2 × Sezar — 76 000 so'm/);
+    assert.match(text, /JAMI: 76 000 so'm/);
     assert.match(text, /\+998 90 123 45 67/);
     assert.ok(!text.includes("<b>shirin</b>"), "izoh HTML'dan tozalanmadi");
     assert.match(text, /&lt;b&gt;shirin&lt;\/b&gt;/);
@@ -325,7 +325,7 @@ async function serverTests() {
   await test("/api/orders: yetkazib berish. Xarita nuqtasi kafega yuboriladi", async () => {
     const res = await postOrder(deliveryOrder({ address: { text: "Amir Temur 5", entrance: "2-kirish", landmark: "Bank yonida" } }));
     assert.equal(res.status, 200, JSON.stringify(res.json));
-    assert.equal(res.json.total, 80_000); // 72 000 + 8 000
+    assert.equal(res.json.total, 84_000); // 76 000 + 8 000
     const text = adminOrders()[0].params.text;
     assert.match(text, /Yetkazib berish/);
     assert.match(text, /Amir Temur 5/);
@@ -341,9 +341,9 @@ async function serverTests() {
   });
 
   await test("/api/orders: katta buyurtmada bepul yetkazish (250 000 dan)", async () => {
-    const res = await postOrder(deliveryOrder({ lines: [line("tiramisu", 7)] })); // 252 000
+    const res = await postOrder(deliveryOrder({ lines: [line("sezar", 7)] })); // 266 000
     assert.equal(res.status, 200, JSON.stringify(res.json));
-    assert.equal(res.json.total, 252_000);
+    assert.equal(res.json.total, 266_000);
     assert.match(adminOrders()[0].params.text, /Yetkazish \(0\.8 km\): bepul/);
   });
 
@@ -421,7 +421,7 @@ async function serverTests() {
         date: 0,
         from: USER,
         chat: { id: USER.id, type: "private" },
-        successful_payment: { currency: "UZS", total_amount: 7_200_000, invoice_payload: payload, telegram_payment_charge_id: "a", provider_payment_charge_id: "b" },
+        successful_payment: { currency: "UZS", total_amount: 7_600_000, invoice_payload: payload, telegram_payment_charge_id: "a", provider_payment_charge_id: "b" },
       },
     });
     assert.equal(status, 500);
@@ -455,7 +455,7 @@ async function serverTests() {
   await test("webhook: /start, /id va oddiy matn", async () => {
     const priv = { id: USER.id, type: "private" };
     await postWebhook({ update_id: 1, message: { message_id: 1, date: 0, from: USER, chat: priv, text: "/start" } });
-    assert.match(msgsTo(USER.id).at(-1).params.text, /Assalomu alaykum, <b>Abdu<\/b>[\s\S]*Sweet Cakes/);
+    assert.match(msgsTo(USER.id).at(-1).params.text, /Assalomu alaykum, <b>Abdu<\/b>[\s\S]*Gilos/);
     await postWebhook({ update_id: 2, message: { message_id: 2, date: 0, from: USER, chat: priv, text: "salom" } });
     assert.match(msgsTo(USER.id).at(-1).params.text, /menyuni oching/);
     stack.mock.clear();
@@ -563,15 +563,15 @@ async function uiTests() {
     assert.equal(await page.evaluate(() => window.__tg.backVisible), false);
     assert.ok((await page.getByRole("button", { name: /: batafsil$/ }).count()) >= 10);
     const search = page.getByPlaceholder("Taom qidirish…");
-    await search.fill("kruassan");
-    await page.getByRole("button", { name: "Kruassan: batafsil" }).waitFor();
-    assert.equal(await page.getByRole("button", { name: "Tiramisu: batafsil" }).count(), 0);
+    await search.fill("grek");
+    await page.getByRole("button", { name: "Grek salati: batafsil" }).waitFor();
+    assert.equal(await page.getByRole("button", { name: "Sezar: batafsil" }).count(), 0);
     await search.fill("zzzz");
     await page.getByText("Hech narsa topilmadi").waitFor();
     await page.getByRole("button", { name: "Qidiruvni tozalash" }).click();
-    await page.getByRole("button", { name: "Tiramisu: batafsil" }).first().waitFor();
+    await page.getByRole("button", { name: "Sezar: batafsil" }).first().waitFor();
 
-    await page.getByRole("button", { name: "Tiramisu: sevimlilarga qo'shish" }).first().click();
+    await page.getByRole("button", { name: "Sezar: sevimlilarga qo'shish" }).first().click();
     await page.reload();
     await page.waitForSelector("input[type=search]");
     await page.getByRole("heading", { name: /Sevimlilar/ }).waitFor();
@@ -580,7 +580,7 @@ async function uiTests() {
 
   await test("savat: qo'shish, saqlanib qolishi (qayta ochilsa), Telegram 'Orqaga' tugmasi", async () => {
     const { page, finish } = await boot();
-    await addFromCard(page, "Tiramisu", 2);
+    await addFromCard(page, "Sezar", 2);
     await page.getByRole("button", { name: /^Savat · 2 ta/ }).waitFor();
     await page.reload();
     await page.waitForSelector("input[type=search]");
@@ -594,7 +594,7 @@ async function uiTests() {
     await until(async () => (await page.evaluate(() => window.__tg.backVisible)) === false, "orqaga tugmasi yashirinishi");
 
     // mahsulot oynasi: "Orqaga" avval oynani yopadi
-    await page.getByRole("button", { name: "Kruassan: batafsil" }).first().click();
+    await page.getByRole("button", { name: "Grek salati: batafsil" }).first().click();
     await page.getByRole("button", { name: /^Qo'shish/ }).waitFor();
     assert.equal(await page.evaluate(() => window.__tg.backVisible), true);
     await page.evaluate(() => window.__pressBack());
@@ -602,17 +602,16 @@ async function uiTests() {
     await finish();
   });
 
-  await test("mahsulot oynasi: o'lcham va qo'shimcha narxga qo'shiladi, savatda ko'rinadi", async () => {
+  await test("mahsulot oynasi: soni narxga qo'shiladi, savatda ko'rinadi", async () => {
+    // o'lcham/qo'shimcha tanlovi hozirgi menyuda yo'q; narx hisobi unit testlarda (pricing.test.ts)
     const { page, finish } = await boot();
-    await page.getByRole("button", { name: "Latte: batafsil" }).first().click();
-    await page.locator("label", { hasText: "450 ml" }).first().click();
-    await page.locator("label", { hasText: "Sirop" }).first().click();
-    // 22 000 + 8 000 (450 ml) + 3 000 (sirop) = 33 000
-    await page.getByRole("button", { name: /^Qo'shish.*33\s?000/ }).click();
-    await page.getByRole("button", { name: /^Savat · 1 ta.*33\s?000/ }).waitFor();
+    await page.getByRole("button", { name: "Grek salati: batafsil" }).first().click();
+    await page.getByRole("button", { name: "Soni: ko'paytirish" }).click();
+    // 2 x 35 000 = 70 000
+    await page.getByRole("button", { name: /^Qo'shish.*70\s?000/ }).click();
+    await page.getByRole("button", { name: /^Savat · 2 ta.*70\s?000/ }).waitFor();
     await page.getByRole("button", { name: /^Savat/ }).first().click();
-    await page.getByText(/450 ml/).first().waitFor();
-    await page.getByText(/Sirop/).first().waitFor();
+    await page.getByText(/Grek salati/).first().waitFor();
     await finish();
   });
 
@@ -620,10 +619,10 @@ async function uiTests() {
 
   await test("yetkazib berish, naqd: to'liq yo'l (savat, xarita, shakl, muvaffaqiyat, tarix, takrorlash)", async () => {
     const { page, finish } = await boot();
-    await addFromCard(page, "Tiramisu", 2);
+    await addFromCard(page, "Sezar", 2);
     await openCheckout(page);
     await fillDelivery(page);
-    await page.getByRole("button", { name: /^Buyurtma berish.*80\s?000/ }).waitFor(); // 72 000 + 8 000
+    await page.getByRole("button", { name: /^Buyurtma berish.*84\s?000/ }).waitFor(); // 76 000 + 8 000
     await submitButton(page).click();
     await page.getByText("Buyurtma raqami").waitFor({ timeout: 15000 });
     await page.getByRole("heading", { name: "Buyurtmangiz qabul qilindi" }).waitFor();
@@ -643,7 +642,7 @@ async function uiTests() {
     assert.match(msgsTo(USER.id)[0].params.text, /Buyurtmangiz yuborildi/);
 
     // savat tozalandi, tarixga yozildi
-    assert.ok(!(await storage(page, "abdu-cart-v1")).includes("tiramisu"));
+    assert.ok(!(await storage(page, "abdu-cart-v1")).includes("sezar"));
     assert.ok((await storage(page, "abdu-orders-v1")).includes(`"no":"${no}"`));
     assert.equal(await page.getByText("Xabarlarni olish uchun botni ishga tushiring").count(), 0);
 
@@ -663,17 +662,17 @@ async function uiTests() {
 
   await test("olib ketish, naqd: manzil so'ralmaydi, yetkazish haqi yo'q, joylashuv yuborilmaydi", async () => {
     const { page, finish } = await boot();
-    await addFromCard(page, "Chizkeyk Nyu-York", 1);
+    await addFromCard(page, "Grek salati", 1);
     await openCheckout(page);
     await page.getByRole("radio", { name: /Olib ketish/ }).click();
     assert.equal(await page.getByLabel("Manzil", { exact: true }).count(), 0);
     await page.getByLabel("Telefon raqamingiz").fill("90 123 45 67");
     await page.getByLabel("Telefon raqamingiz").press("Enter"); // "Tayyor": klaviatura yopiladi, tugma qaytadi
-    await page.getByRole("button", { name: /^Buyurtma berish.*38\s?000/ }).click();
+    await page.getByRole("button", { name: /^Buyurtma berish.*35\s?000/ }).click();
     await page.getByText("Buyurtma raqami").waitFor({ timeout: 15000 });
     const [order] = adminOrders();
     assert.match(order.params.text, /Olib ketish/);
-    assert.match(order.params.text, /JAMI: 38 000 so'm/);
+    assert.match(order.params.text, /JAMI: 35 000 so'm/);
     assert.ok(!/Yetkazish/.test(order.params.text));
     assert.equal(stack.mock.of("sendLocation").length, 0);
     await finish();
@@ -681,11 +680,11 @@ async function uiTests() {
 
   await test("karta (Payme): invoice ochiladi, to'langach muvaffaqiyat ekrani", async () => {
     const { page, finish } = await boot();
-    await addFromCard(page, "Tiramisu", 2);
+    await addFromCard(page, "Sezar", 2);
     await openCheckout(page);
     await fillDelivery(page);
     await page.getByRole("radio", { name: /Payme/ }).click();
-    await page.getByRole("button", { name: /^To'lash.*80\s?000/ }).click();
+    await page.getByRole("button", { name: /^To'lash.*84\s?000/ }).click();
     await page.getByText("Buyurtma raqami").waitFor({ timeout: 15000 });
     await page.getByRole("heading", { name: "To'lov qabul qilindi" }).waitFor();
     const invoices = await page.evaluate(() => window.__tg.invoices);
@@ -693,17 +692,17 @@ async function uiTests() {
     assert.match(invoices[0], /^https:\/\/t\.me\/\$mock-invoice-/);
     const inv = stack.mock.of("createInvoiceLink")[0].params;
     assert.equal(inv.currency, "UZS");
-    assert.equal(inv.prices.reduce((s, p) => s + p.amount, 0), 8_000_000);
+    assert.equal(inv.prices.reduce((s, p) => s + p.amount, 0), 8_400_000);
     const [order] = adminOrders();
     assert.equal(order.params.disable_notification, true);
     assert.deepEqual(labels(order.params.reply_markup), ["⏳ Payme: to'lov kutilmoqda"]);
-    assert.ok(!(await storage(page, "abdu-cart-v1")).includes("tiramisu"), "to'langandan keyin savat tozalanishi kerak");
+    assert.ok(!(await storage(page, "abdu-cart-v1")).includes("sezar"), "to'langandan keyin savat tozalanishi kerak");
     await finish();
   });
 
   await test("karta: to'lov bekor qilinsa savat saqlanadi, kafe tugmasi 'To'lov amalga oshmadi' bo'ladi", async () => {
     const { page, finish } = await boot();
-    await addFromCard(page, "Tiramisu", 2);
+    await addFromCard(page, "Sezar", 2);
     await openCheckout(page);
     await fillDelivery(page);
     await page.getByRole("radio", { name: /Payme/ }).click();
@@ -714,7 +713,7 @@ async function uiTests() {
     assert.deepEqual(labels(edit.params.reply_markup), ["❌ To'lov amalga oshmadi"]);
     assert.equal(edit.params.message_id, adminOrders()[0].result.message_id);
     assert.equal(await page.getByText("Buyurtma raqami").count(), 0, "bekor qilingan to'lovda muvaffaqiyat ekrani chiqmasligi kerak");
-    assert.ok((await storage(page, "abdu-cart-v1")).includes("tiramisu"), "savat saqlanishi kerak");
+    assert.ok((await storage(page, "abdu-cart-v1")).includes("sezar"), "savat saqlanishi kerak");
     // qayta urinish: naqd pulga o'tish mumkin
     await page.getByRole("radio", { name: /Naqd pul/ }).click();
     stack.mock.clear();
@@ -729,7 +728,7 @@ async function uiTests() {
     page.on("request", (r) => {
       if (r.url().endsWith("/api/orders") && r.method() === "POST") orderRequests++;
     });
-    await addFromCard(page, "Tiramisu", 2);
+    await addFromCard(page, "Sezar", 2);
     await openCheckout(page);
     await page.getByRole("button", { name: /^Buyurtma berish/ }).click();
     await page.getByRole("alert").first().waitFor();
@@ -744,7 +743,7 @@ async function uiTests() {
 
   await test("minimal buyurtma summasi: yetkazishda ogohlantirish, olib ketishda yo'q", async () => {
     const { page, finish } = await boot();
-    await addFromCard(page, "Chizkeyk Nyu-York", 1);
+    await addFromCard(page, "Grek salati", 1);
     await openCheckout(page);
     await page.getByText(/minimal buyurtma/i).first().waitFor();
     await page.getByRole("radio", { name: /Olib ketish/ }).click();
@@ -754,7 +753,7 @@ async function uiTests() {
 
   await test("server rad etsa (kafe chati ishlamasa): xato ko'rinadi, savat saqlanadi, muvaffaqiyat YO'Q", async () => {
     const { page, finish } = await boot();
-    await addFromCard(page, "Tiramisu", 2);
+    await addFromCard(page, "Sezar", 2);
     await openCheckout(page);
     await page.getByRole("radio", { name: /Olib ketish/ }).click();
     await fillPhone(page, "901234567");
@@ -762,7 +761,7 @@ async function uiTests() {
     await page.getByRole("button", { name: /^Buyurtma berish/ }).click();
     await page.getByText(/Buyurtmani kafega yuborib bo'lmadi/).first().waitFor();
     assert.equal(await page.getByText("Buyurtma raqami").count(), 0);
-    assert.ok((await storage(page, "abdu-cart-v1")).includes("tiramisu"));
+    assert.ok((await storage(page, "abdu-cart-v1")).includes("sezar"));
     // tugma yana bosiladigan holatga qaytdi
     await page.getByRole("button", { name: /^Buyurtma berish/ }).waitFor();
     await finish();
@@ -770,7 +769,7 @@ async function uiTests() {
 
   await test("mijoz botni hali ishga tushirmagan: 'Botni ishga tushiring' eslatmasi chiqadi", async () => {
     const { page, finish } = await boot();
-    await addFromCard(page, "Tiramisu", 2);
+    await addFromCard(page, "Sezar", 2);
     await openCheckout(page);
     await page.getByRole("radio", { name: /Olib ketish/ }).click();
     await fillPhone(page, "901234567");
@@ -784,7 +783,7 @@ async function uiTests() {
 
   await test("klaviatura: 'Keyingi' maydonga o'tadi, 'Tayyor' pastdagi tugmani qaytaradi, Android'da 'orqaga' bilan yopilsa ham", async () => {
     const { page, finish } = await boot();
-    await addFromCard(page, "Tiramisu", 2);
+    await addFromCard(page, "Sezar", 2);
     await openCheckout(page);
     const cta = page.getByRole("button", { name: /^Buyurtma berish/ });
     await cta.waitFor();
@@ -826,7 +825,7 @@ async function uiTests() {
         ),
     });
     await page.getByText(/^Yopiq/).first().waitFor();
-    await addFromCard(page, "Tiramisu", 2);
+    await addFromCard(page, "Sezar", 2);
     await openCheckout(page);
     assert.equal(await page.getByRole("button", { name: /Imkon qadar tez/ }).isDisabled(), true);
     assert.equal(await page.getByRole("button", { name: /Vaqtni tanlash/ }).getAttribute("aria-pressed"), "true");
@@ -839,7 +838,7 @@ async function uiTests() {
       setup: (p) => p.addInitScript(() => { window.__opened = []; window.open = (u) => (window.__opened.push(String(u)), null); }),
     });
     await page.getByText("Ko'rish rejimi").waitFor();
-    await addFromCard(page, "Tiramisu", 2);
+    await addFromCard(page, "Sezar", 2);
     await openCheckout(page);
     assert.equal(await submitButton(page).count(), 0, "Telegramdan tashqarida buyurtma tugmasi bo'lmasligi kerak");
     await page.getByRole("button", { name: "Botni ochish" }).last().click();

@@ -9,7 +9,7 @@ const shot = (page, name) => page.screenshot({ path: path.join(OUT, `${name}.png
 const pause = (page, ms = 500) => page.waitForTimeout(ms);
 
 async function addCake(page) {
-  await page.getByRole("button", { name: "Medovik: batafsil" }).first().click();
+  await page.getByRole("button", { name: "Osh: batafsil" }).first().click();
   await pause(page, 500);
   await page.getByRole("button", { name: /^Qo'shish/ }).click();
   await pause(page, 400);

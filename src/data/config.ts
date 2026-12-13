@@ -9,12 +9,13 @@ function everyDay(hours: DayHours | null): Record<Weekday, DayHours | null> {
  * Kafe sozlamalari. Kafe egasi o'zgartirmoqchi bo'lsa (ish vaqti, narxlar, telefon...),
  * Claude'ga yozadi va shu fayl yangilanadi.
  *
- * DIQQAT: hozirgi qiymatlar NAMUNA. Egasining haqiqiy ma'lumotlari kelgach almashtiriladi.
+ * DIQQAT: nom Gilos restoraniniki; telefon, manzil, koordinata, ish vaqti va yetkazish hali NAMUNA
+ * (egasi yuborgach almashtiriladi).
  */
 export const cafe: CafeConfig = {
-  name: "Sweet Cakes",
-  tagline: "Tort va shirinliklar",
-  emoji: "🍰",
+  name: "Gilos",
+  tagline: "Milliy taomlar va salatlar",
+  emoji: "🍒",
   phone: "+998901234567",
   address: "Toshkent shahri, Amir Temur shoh ko'chasi",
   location: { lat: 41.311081, lng: 69.240562 },

@@ -180,9 +180,9 @@ Eng yaxshisi: boshqa odamning (do'stingiz) telefonidan ham sinab ko'ring.
 ### 4) Menyu, narx, ish vaqti o'zgarsa
 
 Siz faqat Claude'ga yozasiz. Masalan:
-- "Medovik narxini 190 000 qil"
-- "Yangi taom qo'sh: Pistali tort, 230 000, Tortlar bo'limiga"
-- "Tiramisu bugun tugadi" (u menyuda "tugagan" deb ko'rinadi)
+- "Osh narxini 55 000 qil"
+- "Yangi taom qo'sh: Norin, 45 000, Ikkinchi taomlarga"
+- "Manti bugun tugadi" (u menyuda "tugagan" deb ko'rinadi)
 - "Yakshanba kuni 10:00 dan 20:00 gacha ishlaymiz"
 - "Yetkazib berish 6 km emas, 8 km gacha bo'lsin"
 

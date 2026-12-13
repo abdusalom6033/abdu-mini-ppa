@@ -25,16 +25,16 @@ async function run() {
       await pause(page);
       await shot(page, `${scheme}-02-menu-scrolled`);
 
-      // mahsulot oynasi (tort)
+      // mahsulot oynasi
       await page.evaluate(() => document.querySelector(".view-scroll")?.scrollTo({ top: 0 }));
-      await page.getByRole("button", { name: "Medovik: batafsil" }).first().click();
+      await page.getByRole("button", { name: "Osh: batafsil" }).first().click();
       await pause(page, 600);
       await shot(page, `${scheme}-03-product`);
       await page.getByRole("button", { name: /^Qo'shish/ }).click();
       await pause(page, 500);
 
       // oddiy taom (karta orqali)
-      await page.getByRole("button", { name: "Makaron (6 dona): savatga qo'shish" }).first().click();
+      await page.getByRole("button", { name: "Sezar: savatga qo'shish" }).first().click();
       await pause(page);
       await shot(page, `${scheme}-04-menu-cartbar`);
 

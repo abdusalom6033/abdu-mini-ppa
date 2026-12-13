@@ -24,9 +24,9 @@ async function run() {
       await page.waitForSelector("input[type=search]");
       await page.waitForTimeout(500);
       await page.screenshot({ path: path.join(OUT, `${name}-1-menu.png`) });
-      await page.getByRole("button", { name: "Tiramisu: savatga qo'shish" }).first().click();
-      await page.getByRole("button", { name: "Tiramisu: ko'paytirish" }).first().click();
-      await page.getByRole("button", { name: "Latte: batafsil" }).first().click();
+      await page.getByRole("button", { name: "Sezar: savatga qo'shish" }).first().click();
+      await page.getByRole("button", { name: "Sezar: ko'paytirish" }).first().click();
+      await page.getByRole("button", { name: "Osh: batafsil" }).first().click();
       await page.waitForTimeout(600);
       await page.screenshot({ path: path.join(OUT, `${name}-2-product.png`) });
       await page.getByRole("button", { name: "Yopish" }).click();
