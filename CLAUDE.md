@@ -69,7 +69,9 @@ Production'da ishlayapti: https://abdu-mini-ppa.vercel.app. Egasi Vercel'da `BOT
 
 Menyu: "Gilos" restoranining qog'oz menyusidan (rasmlardan) kiritilgan, 35 taom, 4 bo'lim; narxlar qog'oz yorliqdagi yangi narx, egasi tasdiqlagan. Taomlarda hozircha emoji (rasm yo'q). Ish vaqti (har kuni 09:00-22:00) egasi tasdiqlagan. Koordinata (39.682322, 66.924203; Samarqand, Navro'zi 187B) egasi Google Maps'dan yuborgan.
 
-Yetkazish: egasi aytgandek masofaga qarab: 3 km gacha bepul, keyin har km 2 000 so'm; summaga qarab bepul yetkazish yo'q (`freeFrom: null`). Eng uzoq masofa 15 km, minimal buyurtma (yetkazishda) 30 000 so'm; hammasini egasi tasdiqlagan. Menyudagi "Обслуживание 10%" yetkazish/olib ketishga qo'shilmaydi.
+Yetkazish: egasi aytgandek masofaga qarab: 3 km gacha bepul, keyin har km 2 000 so'm; summaga qarab bepul yetkazish yo'q (`freeFrom: null`). Eng uzoq masofa 15 km, minimal buyurtma (yetkazishda) 30 000 so'm; hammasini egasi tasdiqlagan. Menyudagi "Обслуживание 10%" yetkazish/olib ketishga qo'shilmaydi. Yetkazish vaqti 40-60 daqiqa, olib ketishga tayyorlash 20 daqiqa, Manti/Qovurilgan pelmeni narxi (12 000) va miqdori egasi tasdiqlagan.
+
+Egasi hozircha shu holatda to'xtadi: keyingi o'zgarishlar botni (restoranga) sotish paytida kiritiladi. Sotishda nima qilinadi (egasiga tushuntirilgan): avval vaqtincha, buyurtmalarni Telegram guruhga yo'naltirish (`ADMIN_CHAT_ID` = guruh ID, `/id@bot`), to'liq sotilganda bot (BotFather), Vercel loyihasi va GitHub repo o'tkaziladi; repo'ni yopiq qilish, Vercel Pro (tijorat), karta to'lovi uchun restoranning o'z Payme/Click tokeni.
 
 Navbatdagi qadamlar (egasidan kutilmoqda):
 1. Taom rasmlari: egasi bittadan yuboradi (rasm + taom nomi). Rasmni kesib, kichraytirib (sharp, webp) `public/menu/` ga qo'ying va `menu.ts` da `image` ni yozing.
