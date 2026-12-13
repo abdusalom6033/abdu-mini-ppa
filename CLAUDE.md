@@ -12,32 +12,40 @@ Batafsil: `docs/BRIEF.md` (kelishilgan qarorlar), `docs/ARCHITECTURE.md` (texnik
 - GitHub: `abdusalom6033/abdu-mini-ppa`, ishchi branch: `claude/sleepy-sagan-qa4dxn`
 
 ## Deploy tartibi (production)
-Faqat shu tartibda:
+Production manzil: https://abdu-mini-ppa.vercel.app
+
+Vercel loyihasi GitHub'ga ulangan: `claude/sleepy-sagan-qa4dxn` branch'iga har bir push production'ga AVTOMATIK deploy bo'ladi. Shuning uchun push ham deploy hisoblanadi.
+
+Odatiy tartib (o'zgarish kiritganda):
 1. `npm ci`
-2. `npm run check` (tiplar, lint, testlar). Hammasi yashil bo'lmaguncha deploy qilmang.
-3. `npx vercel deploy --prod --yes --token "$VERCEL_TOKEN"`
-4. Chiqqan production manzilni (alias) tekshiring: asosiy sahifa 200 qaytarsin, `/api/health` ishlasin.
-5. Manzilni foydalanuvchiga yozing.
+2. `npm run check` (tiplar, lint, testlar). Hammasi yashil bo'lmaguncha push/deploy qilmang. Server yoki UI oqimi o'zgarsa `npm run build && npm run e2e` ham.
+3. Commit va `git push -u origin claude/sleepy-sagan-qa4dxn`. Vercel o'zi quradi.
+4. Build natijasi: `gh api repos/abdusalom6033/abdu-mini-ppa/commits/<sha>/status` ("Vercel" konteksti `success` bo'lsin; `pending` bo'lsa biroz kuting).
+5. Production manzilni tekshiring: asosiy sahifa 200 qaytarsin, `/api/health` ishlasin. Natijani foydalanuvchiga yozing.
+
+Qo'lda (CLI) deploy, faqat kerak bo'lsa (masalan Git ulanishi uzilsa): 1-2 qadamdan keyin `npx vercel deploy --prod --yes --token "$VERCEL_TOKEN"` (token haqida "Maxfiy kalitlar"ga qarang).
 
 Izohlar:
-- Loyiha papkasi nomi `abdu-mini-ppa`, shuning uchun birinchi deploy Vercel'da shu nomli loyihani o'zi yaratadi/ulaydi.
+- Bulut sessiyasining shaxsiy muhiti `abdu-mini-ppa` (faqat `abdu-mini-ppa.vercel.app` ochiq) manzilni tekshirish uchun yaratilgan. Default muhitda bu manzil yopiq.
 - `npm run build` oxirida `scripts/setup-telegram.ts` ishlaydi: faqat Vercel production build'ida va `BOT_TOKEN` bor bo'lsa botga webhook, `/start` buyrug'i, "Menyu" tugmasi va (faqat bo'sh bo'lsa) tavsifni o'rnatadi. Xato bo'lsa build'ni buzmaydi, faqat ogohlantiradi. Shuning uchun `BOT_TOKEN` qo'shilgach QAYTA deploy kerak.
-- Deploy'dan keyin `https://<alias>/api/health` ochiq qismi qaysi kalitlar sozlanganini (ha/yo'q) ko'rsatadi. `?key=<SETUP_KEY>` bilan: Telegram aloqasi; `&action=ping` kafe chatiga sinov xabari; `&action=setup` botni qayta ulaydi; `&action=invoice&method=payme` to'lov tokenini sinaydi.
-- Deploy'dan keyin Vercel loyihasida "Deployment Protection" (Vercel Authentication) yoqilgan bo'lsa, mijozlar ilovani ocholmaydi: production uchun o'chirilgan bo'lishi kerak (Settings, Deployment Protection). Alias'ni tokensiz `curl` bilan tekshirib ishonch hosil qiling.
+- Env qo'shilgach/o'zgargach qayta deploy: egasi Vercel panelida Deployments, eng yuqoridagi qatordagi "⋯", "Redeploy" ni bosadi (yoki keyingi push o'zi deploy qiladi).
+- Deploy'dan keyin `https://abdu-mini-ppa.vercel.app/api/health` ochiq qismi qaysi kalitlar sozlanganini (ha/yo'q) ko'rsatadi. `?key=<SETUP_KEY>` bilan: Telegram aloqasi; `&action=ping` kafe chatiga sinov xabari; `&action=setup` botni qayta ulaydi; `&action=invoice&method=payme` to'lov tokenini sinaydi.
+- Vercel loyihasida "Deployment Protection" production manzilni yopib qo'ymasligi kerak (mijozlar ilovani ocholmay qoladi). Manzilni tokensiz `curl` bilan tekshiring.
 
 ## Maxfiy kalitlar
 - Hech qanday kalit repoga, loglarga yoki chatga tushmasin. `.env*` fayllar `.gitignore`da (faqat `.env.example` bor: nomlar, qiymatsiz).
 - `BOT_TOKEN`, `PAYME_PROVIDER_TOKEN`, `CLICK_PROVIDER_TOKEN`: egasi o'zi Vercel panelida kiritadi (Project, Settings, Environment Variables; "Sensitive" belgisi bilan). Biz ularni ko'rmaymiz.
-- `ADMIN_CHAT_ID`, `SETUP_KEY`: `vercel env add` orqali qo'yiladi (`ADMIN_CHAT_ID` maxfiy emas, egasi chatda yozadi; `SETUP_KEY` ni o'zimiz yaratamiz).
+- `ADMIN_CHAT_ID` (maxfiy emas, egasining Telegram ID'si yoki guruh ID'si): egasi o'zi Vercel panelida kiritadi. Repo ochiq (public), shuning uchun uni ham, boshqa shaxsiy ma'lumotni ham repoga yozmang.
+- `SETUP_KEY` (ixtiyoriy): faqat `/api/health?key=` uchun. Kerak bo'lsa egasi o'zi Vercel panelida tasodifiy qiymat bilan qo'yadi.
 - Env o'zgargandan keyin qayta deploy kerak (Vercel eski deployment'larga yangi qiymatni bermaydi).
-- `VERCEL_TOKEN` haqiqiy qiymatini hech qachon chatga chiqarmang va faylga yozmang. Agar muhitda yo'q bo'lsa, foydalanuvchidan xavfsiz karta (`request_credential`, host `api.vercel.com`) orqali so'rang; shunda `VERCEL_TOKEN` ga soxta qiymat bering, haqiqiysini proxy qo'yadi. Deploy tugagach egasiga tokenni Vercel'da o'chirib (revoke) qo'yishni tavsiya qiling.
+- Git ulanishi borligi uchun odatda `VERCEL_TOKEN` kerak emas. Kerak bo'lsa: `VERCEL_TOKEN` haqiqiy qiymatini hech qachon chatga chiqarmang va faylga yozmang. Agar muhitda yo'q bo'lsa, foydalanuvchidan xavfsiz karta (`request_credential`, host `api.vercel.com`) orqali so'rang; shunda `VERCEL_TOKEN` ga soxta qiymat bering, haqiqiysini proxy qo'yadi. Deploy tugagach egasiga tokenni Vercel'da o'chirib (revoke) qo'yishni tavsiya qiling.
 
 ## Menyu va ma'lumotlarni o'zgartirish
 Egasi admin panelsiz ishlaydi: menyu, narx, ish vaqti, yetkazish pog'onalari o'zgarsa, u sizga yozadi. O'zgartiriladigan fayllar:
 - `src/data/menu.ts`: kategoriyalar, taomlar, o'lcham/qo'shimchalar (fayl boshidagi izohga qarang)
 - `src/data/config.ts`: kafe nomi, telefon, manzil, koordinata, ish vaqti, yetkazish pog'onalari, minimal buyurtma, limitlar
 - `public/menu/`: taom rasmlari (fayl nomini o'zgartirib yuklang, shunda keshda eskisi qolmaydi; `menu.ts` da `image: "/menu/nom-v2.webp"`)
-O'zgartirgach: `npm run check`, keyin deploy tartibi.
+O'zgartirgach: `npm run check`, keyin deploy tartibi (push = production deploy).
 
 ## Buyruqlar
 - `npm run dev`: lokal ishga tushirish
@@ -55,10 +63,10 @@ O'zgartirgach: `npm run check`, keyin deploy tartibi.
 - Commit xabarlarida va kodda model nomi yozilmaydi. PR faqat egasi so'ragandagina ochiladi.
 
 ## Holat
-Ilova qurilgan va sinalgan: `npm run check` yashil (14 fayl, 200+ unit test), `npm run e2e` yashil (37 sinov). Hozir NAMUNA kafe ("Sweet Cakes", tort menyusi) va namuna telefon/manzil/koordinata turibdi. Production'ga hali chiqarilmagan.
+Ilova qurilgan va sinalgan: `npm run check` yashil (15 fayl, 211 unit test), `npm run e2e` yashil (37 sinov). Hozir NAMUNA kafe ("Sweet Cakes", tort menyusi) va namuna telefon/manzil/koordinata turibdi.
 
-Navbatdagi qadamlar (egasi "tayyor" deb yozgach):
-1. Egasidan olingan haqiqiy kafe ma'lumotlari va menyu bilan `src/data/config.ts`, `src/data/menu.ts` ni almashtiring.
-2. Muhit: bulut sessiyasida `api.vercel.com` yopiq bo'lishi mumkin. Shunda `create_environment` (shaxsiy, nomi `abdu-mini-ppa`, `switch_session: "network_only"`), keyin `request_credential` (host `api.vercel.com`).
-3. `vercel env add` bilan `ADMIN_CHAT_ID` va `SETUP_KEY` ni qo'ying. Egasiga `BOT_TOKEN` (va kerak bo'lsa provider token) ni Vercel panelida qanday kiritishni `docs/BOTGA_ULASH.md` bo'yicha tushuntiring.
-4. Deploy tartibini bajaring (`BOT_TOKEN` kiritilgach), manzilni tekshiring, egasiga manzil va `docs/BOTGA_ULASH.md` ni bering.
+Production'da ishlayapti: https://abdu-mini-ppa.vercel.app (egasi Vercel'ni GitHub orqali ulagan). Kalitlar (`BOT_TOKEN`, `ADMIN_CHAT_ID`) hali kiritilmagan: `/api/health` da `botToken: false`, buyurtma qabul qilish o'chiq.
+
+Navbatdagi qadamlar:
+1. Egasi Vercel panelida `BOT_TOKEN` (Sensitive) va `ADMIN_CHAT_ID` ni kiritadi va Redeploy qiladi (`docs/BOTGA_ULASH.md`, B qism, 1-bo'lim). Keyin `/api/health` da `botToken`, `adminChatId`, `ordersEnabled` `true` bo'lishini tekshiring va egasiga botda sinov buyurtma berishni ayting.
+2. Egasi "tayyor" deb haqiqiy kafe ma'lumotlari va menyuni yuborgach: `src/data/config.ts`, `src/data/menu.ts` ni almashtiring, deploy tartibi.

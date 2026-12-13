@@ -51,4 +51,4 @@ Status is encoded in the buttons: `callback_data = o:<ok|go|dn|no>:<d|p>:<c|mw|m
 - `npm run check`: tsc, eslint, vitest (pure logic and server with a fake bot: auth, pricing, geo, hours, order messages, place-order, webhook, validation).
 - `npm run e2e` (after `npm run build`): starts the real production server on port 3100 plus a mock Telegram Bot API on 8787 (`e2e/mock-telegram.cjs`, records every call, can inject failures) and drives Chromium (Playwright) with a mocked `window.Telegram.WebApp` and correctly signed `initData` (`e2e/harness.cjs`). 37 checks: API security, order rules, rate limit, admin buttons, Payme flow (paid / cancelled), full customer journey, keyboard, preview mode, closed state, dark mode.
 - `e2e/shots.cjs`, `e2e/shots2.cjs`: screenshots for visual review (set `SHOTS_DIR`).
-- After a deploy: smoke test `/api/health` and the main page on the production alias.
+- Deploy: Vercel is connected to GitHub; every push to `claude/sleepy-sagan-qa4dxn` builds production (https://abdu-mini-ppa.vercel.app). After a deploy: smoke test `/api/health` and the main page there.

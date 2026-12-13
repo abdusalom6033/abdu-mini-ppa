@@ -10,12 +10,9 @@ Bu qo'llanma dasturlashni bilmaydigan odam uchun yozilgan. Har bir qadamni aytil
 - **Bot** (`@sweet_cakesdd_bot`) Telegram'dagi sizning botingiz. Mijoz botni ochadi va "Menyu" tugmasi orqali ilovani ko'radi.
 - **Buyurtmalar** sizga Telegram'ga keladi (shaxsiy chatga yoki guruhga). Xabar tagidagi tugmalar bilan buyurtma holatini o'zgartirasiz, mijozga avtomatik xabar ketadi.
 - **Kalitlar** (bot tokeni va hokazo) ilova bilan bot o'rtasidagi "parol". Ular maxfiy: ularni hech kimga, hatto Claude'ga ham chatda yubormang.
-- **Ikki xil token bor, adashtirmang:**
-
-| Token | Qayerdan olinadi | Qayerga qo'yiladi |
-|---|---|---|
-| Vercel tokeni | vercel.com/account/tokens | Claude chatda chiqaradigan xavfsiz oynaga |
-| Bot tokeni | `@BotFather`, botingiz sahifasi | Vercel sahifasiga, o'zingiz (B qism, 1-bo'lim) |
+- **Ilova manzili:** https://abdu-mini-ppa.vercel.app (Vercel'da `abdu-mini-ppa` loyihasi).
+- **Vercel GitHub orqali ulangan:** Claude ilovaga o'zgarish kiritsa, Vercel uni o'zi bir-ikki daqiqada yangilaydi. Shuning uchun Claude'ga Vercel tokeni kerak emas.
+- **Bot tokeni** `@BotFather` da turadi va faqat Vercel sahifasiga, o'zingiz qo'yasiz (B qism, 1-bo'lim).
 
 ---
 
@@ -23,17 +20,9 @@ Bu qo'llanma dasturlashni bilmaydigan odam uchun yozilgan. Har bir qadamni aytil
 
 Hammasini tayyorlab bo'lgach, Claude'ga **"tayyor"** deb yozing.
 
-### 1) Vercel hisobi va token
+### 1) Vercel hisobi (bajarilgan)
 
-Vercel: ilovangiz turadigan joy (hosting). Token: Claude'ga ilovani sizning Vercel hisobingizga joylashtirishga ruxsat beradigan vaqtinchalik kalit.
-
-1. Brauzerda https://vercel.com/signup ni oching.
-2. "Continue with GitHub" (GitHub bilan davom etish) tugmasini bosing va kiring. Hobby (bepul) rejani tanlang.
-3. Tizimga kirgach, https://vercel.com/account/tokens ni oching.
-4. "Create Token" (Token yaratish) tugmasini bosing.
-5. Nomi: `claude`. Muddati (Expiration): 7 kun yoki 30 kun. Scope (hisob) sifatida o'zingizning hisobingizni tanlang.
-6. "Create" ni bosing. Token **faqat bir marta** ko'rsatiladi: uni nusxalab (Copy) turing.
-7. Tokenni **chatga yozmang**. Claude "tayyor" deganingizdan keyin chatda **xavfsiz maxsus oyna** (kalit kiritish formasi) chiqaradi: tokenni faqat o'sha oynaga qo'ying. U Claude'ga ko'rinmaydi.
+Vercel: ilovangiz turadigan joy (hosting). Siz hisob ochib, `abdu-mini-ppa` loyihasini GitHub orqali ulagansiz: bu qadam tayyor.
 
 > Muhim: Vercel'ning bepul "Hobby" rejasi rasman faqat tijoratsiz foydalanish uchun. Kafe buyurtmalari tijorat hisoblanadi, shuning uchun ilova ishlab, mijozlar ko'paygach Vercel "Pro" rejasiga o'tish (taxminan oyiga 20 dollar) tavsiya qilinadi. Boshlash va sinash uchun Hobby yetarli.
 
@@ -41,7 +30,7 @@ Vercel: ilovangiz turadigan joy (hosting). Token: Claude'ga ilovani sizning Verc
 
 1. Telegram'da qidiruvga `@userinfobot` deb yozing va botni oching.
 2. "Start" ni bosing. Bot sizga `Id: 123456789` kabi raqam yozadi.
-3. Shu raqamni chatda Claude'ga yuboring (u maxfiy emas).
+3. Shu raqamni Vercel'ga `ADMIN_CHAT_ID` nomi bilan o'zingiz qo'yasiz (B qism, 1-bo'lim). U maxfiy emas.
 4. **Juda muhim:** o'zingizning botingizni (`@sweet_cakesdd_bot`) oching va "Start" ni bosing. Aks holda bot sizga buyurtma xabarini yubora olmaydi (Telegram qoidasi).
 
 Agar buyurtmalar guruhga kelishini xohlasangiz (masalan oshpaz, kuryer ham ko'rsin), "C qism, 3-bo'lim"ga qarang.
@@ -70,11 +59,11 @@ Faqat naqd pul bilan boshlasangiz ham bo'ladi. Karta (Payme / Click) uchun alohi
 
 ---
 
-## B qism. Claude ilovani joylashtirgandan keyin: botga ulash
+## B qism. Botga ulash
 
-Claude sizga ilovaning manzilini yozadi, masalan `https://abdu-mini-ppa.vercel.app`. Pastda shu manzilni `<MANZIL>` deb yozdim.
+Ilova manzili: **https://abdu-mini-ppa.vercel.app**
 
-### 1) Bot tokenini Vercel'ga qo'yish (siz o'zingiz qilasiz)
+### 1) Bot tokeni va Telegram ID'ni Vercel'ga qo'yish (siz o'zingiz qilasiz)
 
 Bu eng muhim qadam: shundan keyin bot ilovaga ulanadi.
 
@@ -88,7 +77,7 @@ Bu eng muhim qadam: shundan keyin bot ilovaga ulanadi.
 
 BotFather eski (chat) ko'rinishida bo'lsa: `/mybots` yuboring, botni tanlang, "API Token" tugmasini bosing.
 
-**Tokenni Vercel'ga kiritish:**
+**Vercel'ga kiritish:**
 1. https://vercel.com ga kiring va `abdu-mini-ppa` loyihasini oching.
 2. Yuqoridagi "Settings" bo'limini bosing.
 3. Chap menyudan "Environment Variables" ni tanlang.
@@ -96,8 +85,17 @@ BotFather eski (chat) ko'rinishida bo'lsa: `/mybots` yuboring, botni tanlang, "A
 5. "Value" (qiymati) maydoniga nusxalagan tokenni qo'ying.
 6. "Environments" da "Production" (yoki "All Environments") belgilangan bo'lsin.
 7. Agar "Sensitive" (maxfiy) degan tugma/belgi bo'lsa, uni yoqing.
-8. "Save" ni bosing.
-9. Claude'ga yozing: **"BOT_TOKEN ni qo'shdim"**. U ilovani qayta joylashtiradi (kalit qo'shilgach qayta joylashtirish shart) va bot avtomatik ulanadi.
+8. "Add Another" (yana qo'shish) ni bosing. Yangi qatorning "Key" maydoniga `ADMIN_CHAT_ID`, "Value" maydoniga o'zingizning Telegram ID raqamingizni yozing (A qism, 2-bo'lim). Bu qator maxfiy emas.
+9. "Save" ni bosing.
+
+**Qayta joylashtirish (Redeploy):** kalitlar faqat yangi joylashtirishda ishga tushadi.
+1. Loyihaning yuqoridagi "Deployments" bo'limini oching.
+2. Ro'yxatdagi eng yuqori qatorning o'ng tomonidagi uch nuqta (⋯) ni bosing.
+3. "Redeploy" ni tanlang, chiqqan oynada yana "Redeploy" ni bosing.
+4. 1-2 daqiqa kuting: holati "Ready" (yashil) bo'ladi. Shu paytda bot avtomatik ulanadi.
+5. Claude'ga yozing: **"qo'shdim"**. U hammasi to'g'ri ulanganini tekshiradi.
+
+Saqlagandan keyin Vercel o'zi "Redeploy" tugmali xabar ko'rsatsa, o'sha tugmani bossangiz ham bo'ladi.
 
 ### 2) Ulanganini tekshirish
 
@@ -118,14 +116,14 @@ BotFather endi oyna ko'rinishida ochiladi: botni tanlasangiz "Edit Info", "Comma
 2. "Bot Settings" ni bosing.
 3. "Menu Button" ni bosing.
 4. "Configure menu button" ni bosing.
-5. BotFather manzilni so'raydi: `<MANZIL>` ni yuboring.
+5. BotFather manzilni so'raydi: `https://abdu-mini-ppa.vercel.app` ni yuboring.
 6. Tugma nomini so'raydi: `Menyu` deb yuboring.
 
 **Ilovaga to'g'ridan-to'g'ri havola (ixtiyoriy):** Instagram yoki vizitkaga qo'yish uchun.
 1. BotFather'da botingizning "Mini Apps" bo'limini oching va yangi ilova yaratishni tanlang (chat ko'rinishida: `/newapp` yuboring va botingizni tanlang).
 2. Ilova nomi (masalan "Menyu"), qisqa tavsif so'raydi: yozing.
 3. Rasm so'raydi (640x360 piksel): kafe rasmini yuboring.
-4. Manzil so'ralganda `<MANZIL>` ni yuboring.
+4. Manzil so'ralganda `https://abdu-mini-ppa.vercel.app` ni yuboring.
 5. Qisqa nom so'raydi (masalan `menyu`). Shundan keyin havola tayyor: `https://t.me/sweet_cakesdd_bot/menyu`. Mijozlarga shu havolani tarqating: bosilganda ilova to'g'ridan-to'g'ri ochiladi.
 
 **Bot ko'rinishi (ixtiyoriy):** bot nomi, rasmi (kafe logotipi) va tavsifi BotFather'da botingizning "Edit Info" bo'limida o'zgartiriladi (chat ko'rinishida: `/setname`, `/setuserpic`, `/setdescription`). Ilova joylashtirilganda tavsif faqat bo'sh bo'lsa to'ldiriladi: o'zingiz yozgan tavsif o'chib ketmaydi.
@@ -169,14 +167,14 @@ Eng yaxshisi: boshqa odamning (do'stingiz) telefonidan ham sinab ko'ring.
 6. Tokenni Vercel'ga B qismdagi 1-bo'limdagi kabi qo'shing, faqat nomi boshqacha:
    - Payme uchun: `PAYME_PROVIDER_TOKEN`
    - Click uchun: `CLICK_PROVIDER_TOKEN`
-7. Claude'ga yozing: **"to'lov tokenini qo'shdim"**. U qayta joylashtiradi va ilovada "Karta" tanlovi paydo bo'ladi.
+7. B qism, 1-bo'limdagidek "Redeploy" qiling va Claude'ga yozing: **"to'lov tokenini qo'shdim"**. Ilovada "Karta" tanlovi paydo bo'ladi.
 8. Sinov tokeni bilan buyurtma bering: sizga kelgan xabarda "🧪 SINOV REJIMI" yozuvi bo'ladi (haqiqiy pul yechilmaydi). Hammasi yaxshi bo'lsa, LIVE tokenga almashtiring (Vercel'da qiymatni yangilab, qayta joylashtirish kerak).
 
 ### 3) Buyurtmalarni guruhga yuborish (ixtiyoriy)
 
 1. Telegram'da yangi guruh yarating (masalan "Buyurtmalar") va unga botni qo'shing.
 2. Guruhda `/id@sweet_cakesdd_bot` deb yozing. Bot guruhning ID sini yozadi: u manfiy son bo'ladi (masalan `-1001234567890`).
-3. Shu raqamni Claude'ga yuboring. U sozlab, qayta joylashtiradi.
+3. Vercel'da `ADMIN_CHAT_ID` qiymatini shu raqamga almashtiring (Settings, Environment Variables, qator yonidagi uch nuqta, "Edit") va "Redeploy" qiling (B qism, 1-bo'lim).
 4. Endi buyurtmalar guruhga keladi, tugmalarni guruhdagi odamlar bosa oladi.
 
 ### 4) Menyu, narx, ish vaqti o'zgarsa
@@ -197,7 +195,8 @@ Claude o'zgartiradi, tekshiradi va qayta joylashtiradi. Odatda bir necha daqiqa 
 | Muammo | Sabab va yechim |
 |---|---|
 | Ilovada "Ko'rish rejimi" yozuvi chiqdi | Ilova oddiy brauzerdan ochilgan. Buyurtma berish uchun uni Telegram ichidan (bot orqali) oching. |
-| "Buyurtma qabul qilish hozircha sozlanmagan" | `BOT_TOKEN` yoki Telegram ID kiritilmagan yoki kalit qo'shilgach qayta joylashtirilmagan. Claude'ga yozing. |
+| Bot `/start` ga javob bermayapti, "Menyu" tugmasi yo'q | `BOT_TOKEN` hali Vercel'ga kiritilmagan yoki kiritilgach "Redeploy" qilinmagan (B qism, 1-bo'lim). |
+| "Buyurtma qabul qilish hozircha sozlanmagan" | `BOT_TOKEN` yoki `ADMIN_CHAT_ID` kiritilmagan yoki kalit qo'shilgach "Redeploy" qilinmagan. Claude'ga yozing. |
 | Buyurtma xabari sizga kelmayapti | Siz o'z botingizda "Start" bosmagansiz (A qism, 2-bo'lim, 4-qadam), ID noto'g'ri, yoki guruhga bot qo'shilmagan. |
 | "Menyu" tugmasi chiqmayapti | Botda `/start` bosing, Telegram'ni yopib qayta oching. Chiqmasa, B qism 3-bo'limdagi qo'lda sozlashni bajaring. |
 | Karta tanlovi ko'rinmayapti | To'lov tokeni qo'shilmagan yoki qo'shilgach qayta joylashtirilmagan (C qism, 2-bo'lim). |
@@ -207,6 +206,6 @@ Claude o'zgartiradi, tekshiradi va qayta joylashtiradi. Odatda bir necha daqiqa 
 
 ## E qism. Xavfsizlik
 
-- Bot tokeni, to'lov tokenlari va Vercel tokenini **hech kimga va chatga yubormang**. Ularni faqat Vercel sahifasiga yoki Claude ko'rsatgan xavfsiz oynaga qo'ying.
+- Bot tokeni va to'lov tokenlarini **hech kimga va chatga yubormang**. Ularni faqat Vercel sahifasiga qo'ying.
 - Bot tokeni tasodifan ochilib qolsa: `@BotFather` da botingizni tanlang va token yonidagi qizil "Revoke" tugmasini bosing (chat ko'rinishida: `/mybots`, botingiz, "API Token", "Revoke current token"). Yangi token chiqadi: uni Vercel'da `BOT_TOKEN` qiymatiga qo'ying va Claude'ga "tokenni almashtirdim" deb yozing.
-- Claude ilovani joylashtirib bo'lgach, Vercel tokenini o'chirib qo'ying: https://vercel.com/account/tokens da `claude` tokeni yonidagi o'chirish (Delete/Revoke) tugmasini bosing. Keyingi safar kerak bo'lsa, yangisini yaratasiz.
+- Claude uchun Vercel tokeni yaratgan bo'lsangiz, u endi kerak emas: https://vercel.com/account/tokens da uni o'chirib qo'ying (Delete/Revoke).
