@@ -116,7 +116,7 @@ Odatda Claude buni avtomatik qiladi. Lekin o'zingiz ham ko'rib qo'ying yoki o'zg
 4. Manzil so'ralganda `<MANZIL>` ni yuboring.
 5. Qisqa nom so'raydi (masalan `menyu`). Shundan keyin havola tayyor: `https://t.me/sweet_cakesdd_bot/menyu`. Mijozlarga shu havolani tarqating: bosilganda ilova to'g'ridan-to'g'ri ochiladi.
 
-**Bot ko'rinishi (ixtiyoriy):** `/setuserpic` (bot rasmi: kafe logotipi), `/setdescription` (bot tavsifi), `/setname` (bot nomi). Bularni BotFather'da botni tanlab, "Edit Bot" bo'limidan ham qilsa bo'ladi.
+**Bot ko'rinishi (ixtiyoriy):** `/setuserpic` (bot rasmi: kafe logotipi), `/setdescription` (bot tavsifi), `/setname` (bot nomi). Bularni BotFather'da botni tanlab, "Edit Bot" bo'limidan ham qilsa bo'ladi. Ilova joylashtirilganda tavsif faqat bo'sh bo'lsa to'ldiriladi: o'zingiz yozgan tavsif o'chib ketmaydi.
 
 ### 4) Sinov buyurtma berish
 

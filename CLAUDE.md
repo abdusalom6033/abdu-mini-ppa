@@ -21,7 +21,7 @@ Faqat shu tartibda:
 
 Izohlar:
 - Loyiha papkasi nomi `abdu-mini-ppa`, shuning uchun birinchi deploy Vercel'da shu nomli loyihani o'zi yaratadi/ulaydi.
-- `npm run build` oxirida `scripts/setup-telegram.ts` ishlaydi: faqat Vercel production build'ida va `BOT_TOKEN` bor bo'lsa botga webhook, `/start` buyrug'i, "Menyu" tugmasi va tavsifni o'rnatadi. Xato bo'lsa build'ni buzmaydi, faqat ogohlantiradi. Shuning uchun `BOT_TOKEN` qo'shilgach QAYTA deploy kerak.
+- `npm run build` oxirida `scripts/setup-telegram.ts` ishlaydi: faqat Vercel production build'ida va `BOT_TOKEN` bor bo'lsa botga webhook, `/start` buyrug'i, "Menyu" tugmasi va (faqat bo'sh bo'lsa) tavsifni o'rnatadi. Xato bo'lsa build'ni buzmaydi, faqat ogohlantiradi. Shuning uchun `BOT_TOKEN` qo'shilgach QAYTA deploy kerak.
 - Deploy'dan keyin `https://<alias>/api/health` ochiq qismi qaysi kalitlar sozlanganini (ha/yo'q) ko'rsatadi. `?key=<SETUP_KEY>` bilan: Telegram aloqasi; `&action=ping` kafe chatiga sinov xabari; `&action=setup` botni qayta ulaydi; `&action=invoice&method=payme` to'lov tokenini sinaydi.
 - Deploy'dan keyin Vercel loyihasida "Deployment Protection" (Vercel Authentication) yoqilgan bo'lsa, mijozlar ilovani ocholmaydi: production uchun o'chirilgan bo'lishi kerak (Settings, Deployment Protection). Alias'ni tokensiz `curl` bilan tekshirib ishonch hosil qiling.
 

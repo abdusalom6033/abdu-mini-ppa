@@ -64,14 +64,25 @@ export async function runTelegramSetup(opts: {
   });
 
   await run(steps, "Bot tavsifi", async () => {
-    await bot.call("setMyShortDescription", {
-      short_description: `${cafe.name}: ${cafe.tagline}. Buyurtma bering!`.slice(0, 120),
-    });
-    await bot.call("setMyDescription", {
-      description:
-        `${cafe.name}: ${cafe.tagline}.\n\nMenyuni ko'ring, taom tanlang va buyurtmani bir necha bosishda bering. ` +
-        "Yetkazib berish va olib ketish mavjud.\n\nBoshlash uchun «Start» tugmasini bosing.",
-    });
+    // Egasi BotFather'da o'zi yozgan tavsifni bosib ketmaymiz: faqat bo'sh bo'lsa to'ldiramiz.
+    const written: string[] = [];
+    const short = await bot.call<{ short_description?: string } | undefined>("getMyShortDescription");
+    if (!short?.short_description) {
+      await bot.call("setMyShortDescription", {
+        short_description: `${cafe.name}: ${cafe.tagline}. Buyurtma bering!`.slice(0, 120),
+      });
+      written.push("qisqa tavsif");
+    }
+    const long = await bot.call<{ description?: string } | undefined>("getMyDescription");
+    if (!long?.description) {
+      await bot.call("setMyDescription", {
+        description:
+          `${cafe.name}: ${cafe.tagline}.\n\nMenyuni ko'ring, taom tanlang va buyurtmani bir necha bosishda bering. ` +
+          "Yetkazib berish va olib ketish mavjud.\n\nBoshlash uchun «Start» tugmasini bosing.",
+      });
+      written.push("tavsif");
+    }
+    return written.length > 0 ? `yozildi: ${written.join(", ")}` : "mavjud tavsif saqlandi";
   });
 
   return steps;

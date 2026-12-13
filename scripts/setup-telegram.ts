@@ -22,7 +22,9 @@ async function main(): Promise<void> {
     return;
   }
 
-  const steps = await runTelegramSetup({ bot: createBot({ token }), botToken: token, baseUrl, cafe });
+  // TELEGRAM_API_BASE faqat testlar uchun (soxta Telegram serveri); production'da bo'sh.
+  const apiBase = (process.env.TELEGRAM_API_BASE ?? "").trim() || undefined;
+  const steps = await runTelegramSetup({ bot: createBot({ token, apiBase }), botToken: token, baseUrl, cafe });
   for (const s of steps) {
     console.log(`[telegram-setup] ${s.ok ? "OK  " : "XATO"} ${s.step}${s.detail ? `: ${s.detail}` : ""}`);
   }
