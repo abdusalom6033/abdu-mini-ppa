@@ -7,9 +7,9 @@ const { startStack, openApp, launch, BASE, BOT_TOKEN, ADMIN_CHAT_ID, signInitDat
 
 const USER = { id: 777001, first_name: "Abdu", last_name: "Test", username: "abdu_test" };
 const PAYME_TOKEN = "398062629:TEST:e2e";
-// Narx (src/data/config.ts): 2 km gacha bepul, keyin har km 3 000 so'm, 15 km gacha.
+// Narx (src/data/config.ts): 3 km gacha bepul, keyin har km 2 000 so'm, 15 km gacha.
 // Masofa = to'g'ri chiziq x 1.3 (yo'l koeffitsienti)
-const NEAR = GPS_POINT; // yo'l bo'yicha 3.4 km: 6 000 so'm (soxta GPS ham shu joyni beradi)
+const NEAR = GPS_POINT; // yo'l bo'yicha 3.4 km: 2 000 so'm (soxta GPS ham shu joyni beradi)
 const HOME = pointNorthKm(0.6); // 0.8 km: bepul zona
 const FAR = pointNorthKm(14); // 18.2 km: hududdan tashqari
 
@@ -278,9 +278,9 @@ async function serverTests() {
     const body = { ...deliveryOrder({ lines: [line("barra-gosht", 1), line("osh", 2)], schedule: { type: "time", at: slotAt(2) } }), total: 1, price: 1, deliveryFee: 0 };
     const res = await postOrder(body);
     assert.equal(res.status, 200, JSON.stringify(res.json));
-    // Barra go'sht 280 000 + 2 x Osh (100 000) + yetkazish 3.4 km (6 000)
-    assert.equal(res.json.total, 386_000);
-    assert.match(adminOrders()[0].params.text, /Yetkazish \(3\.4 km\): 6 000 so'm/);
+    // Barra go'sht 280 000 + 2 x Osh (100 000) + yetkazish 3.4 km (2 000)
+    assert.equal(res.json.total, 382_000);
+    assert.match(adminOrders()[0].params.text, /Yetkazish \(3\.4 km\): 2 000 so'm/);
     assert.match(res.json.orderNo, /^[A-HJ-NP-Z2-9]{4}$/);
     assert.equal(res.json.dmAllowed, true);
   });
@@ -328,13 +328,13 @@ async function serverTests() {
   await test("/api/orders: yetkazib berish. Xarita nuqtasi kafega yuboriladi", async () => {
     const res = await postOrder(deliveryOrder({ address: { text: "Amir Temur 5", entrance: "2-kirish", landmark: "Bank yonida" } }));
     assert.equal(res.status, 200, JSON.stringify(res.json));
-    assert.equal(res.json.total, 82_000); // 76 000 + 6 000
+    assert.equal(res.json.total, 78_000); // 76 000 + 2 000
     const text = adminOrders()[0].params.text;
     assert.match(text, /Yetkazib berish/);
     assert.match(text, /Amir Temur 5/);
     assert.match(text, /2-kirish/);
     assert.match(text, /Mo'ljal: Bank yonida/);
-    assert.match(text, /Yetkazish \(3\.4 km\): 6 000 so'm/);
+    assert.match(text, /Yetkazish \(3\.4 km\): 2 000 so'm/);
     assert.ok(text.includes(`google.com/maps?q=${NEAR.lat.toFixed(6)},${NEAR.lng.toFixed(6)}`), "xarita havolasi yo'q");
     const loc = await until(() => stack.mock.of("sendLocation")[0], "sendLocation");
     assert.equal(String(loc.params.chat_id), ADMIN_CHAT_ID);
@@ -343,7 +343,7 @@ async function serverTests() {
     assert.equal(loc.params.reply_parameters.message_id, adminOrders()[0].result.message_id);
   });
 
-  await test("/api/orders: yaqin atrofga (2 km gacha) yetkazish bepul", async () => {
+  await test("/api/orders: yaqin atrofga (3 km gacha) yetkazish bepul", async () => {
     const res = await postOrder(deliveryOrder({ location: HOME }));
     assert.equal(res.status, 200, JSON.stringify(res.json));
     assert.equal(res.json.total, 76_000);
@@ -364,7 +364,7 @@ async function serverTests() {
     assert.equal(inv.provider_token, PAYME_TOKEN);
     assert.equal(inv.payload, `i:${no}:${USER.id}:${res.json.adminMsgId}:d:m`);
     assert.equal(inv.prices.reduce((s, p) => s + p.amount, 0), res.json.total * 100);
-    assert.ok(inv.prices.some((p) => p.label === "Yetkazib berish" && p.amount === 600_000));
+    assert.ok(inv.prices.some((p) => p.label === "Yetkazib berish" && p.amount === 200_000));
     assert.ok(inv.title.includes(no));
 
     const order = adminOrders()[0];
@@ -625,7 +625,7 @@ async function uiTests() {
     await addFromCard(page, "Sezar", 2);
     await openCheckout(page);
     await fillDelivery(page);
-    await page.getByRole("button", { name: /^Buyurtma berish.*82\s?000/ }).waitFor(); // 76 000 + 6 000
+    await page.getByRole("button", { name: /^Buyurtma berish.*78\s?000/ }).waitFor(); // 76 000 + 2 000
     await submitButton(page).click();
     await page.getByText("Buyurtma raqami").waitFor({ timeout: 15000 });
     await page.getByRole("heading", { name: "Buyurtmangiz qabul qilindi" }).waitFor();
@@ -687,7 +687,7 @@ async function uiTests() {
     await openCheckout(page);
     await fillDelivery(page);
     await page.getByRole("radio", { name: /Payme/ }).click();
-    await page.getByRole("button", { name: /^To'lash.*82\s?000/ }).click();
+    await page.getByRole("button", { name: /^To'lash.*78\s?000/ }).click();
     await page.getByText("Buyurtma raqami").waitFor({ timeout: 15000 });
     await page.getByRole("heading", { name: "To'lov qabul qilindi" }).waitFor();
     const invoices = await page.evaluate(() => window.__tg.invoices);
@@ -695,7 +695,7 @@ async function uiTests() {
     assert.match(invoices[0], /^https:\/\/t\.me\/\$mock-invoice-/);
     const inv = stack.mock.of("createInvoiceLink")[0].params;
     assert.equal(inv.currency, "UZS");
-    assert.equal(inv.prices.reduce((s, p) => s + p.amount, 0), 8_200_000);
+    assert.equal(inv.prices.reduce((s, p) => s + p.amount, 0), 7_800_000);
     const [order] = adminOrders();
     assert.equal(order.params.disable_notification, true);
     assert.deepEqual(labels(order.params.reply_markup), ["⏳ Payme: to'lov kutilmoqda"]);

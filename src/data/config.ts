@@ -11,8 +11,8 @@ function everyDay(hours: DayHours | null): Record<Weekday, DayHours | null> {
  *
  * Nom, telefon, manzil va ijtimoiy tarmoqlar Gilos restoranining ochiq sahifasidan (Instagram @gilos.cafe).
  * Ish vaqti va koordinata (Google Maps, Navro'zi 187B) egasi tomonidan berilgan.
- * Yetkazish tartibi egasi aytgandek (yaqin atrofga bepul, keyin har km uchun),
- * lekin raqamlar (freeKm, perKm, maxKm, minOrder) hali NAMUNA.
+ * Yetkazish: 3 km gacha bepul, keyin har km 2 000 so'm (egasi aytgan).
+ * DIQQAT: eng uzoq masofa (maxKm) va minimal buyurtma (minOrder) hali NAMUNA.
  */
 export const cafe: CafeConfig = {
   name: "Gilos",
@@ -27,9 +27,9 @@ export const cafe: CafeConfig = {
   delivery: {
     enabled: true,
     // Masofa kafedan mijozgacha (to'g'ri chiziq x yo'l koeffitsienti).
-    // freeKm gacha bepul, keyin boshlangan har km uchun perKm so'm (2.5 km = 3 000, 3.4 km = 6 000).
+    // freeKm gacha bepul, keyin boshlangan har km uchun perKm so'm (3.4 km = 2 000, 4.2 km = 4 000).
     // maxKm dan uzoq joyga yetkazilmaydi.
-    pricing: { kind: "perKm", freeKm: 2, perKm: 3_000, maxKm: 15 },
+    pricing: { kind: "perKm", freeKm: 3, perKm: 2_000, maxKm: 15 },
     roadFactor: 1.3,
     // Summaga qarab bepul yetkazish yo'q (faqat masofaga qarab). Kerak bo'lsa: freeFrom: 300_000
     freeFrom: null,
