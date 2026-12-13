@@ -12,7 +12,7 @@ function everyDay(hours: DayHours | null): Record<Weekday, DayHours | null> {
  * Nom, telefon, manzil va ijtimoiy tarmoqlar Gilos restoranining ochiq sahifasidan (Instagram @gilos.cafe).
  * Ish vaqti va koordinata (Google Maps, Navro'zi 187B) egasi tomonidan berilgan.
  * Yetkazish: 3 km gacha bepul, keyin har km 2 000 so'm (egasi aytgan).
- * Minimal buyurtma 30 000 so'm (egasi aytgan). DIQQAT: eng uzoq masofa (maxKm) hali NAMUNA.
+ * Minimal buyurtma 30 000 so'm, eng uzoq masofa 15 km (egasi aytgan).
  */
 export const cafe: CafeConfig = {
   name: "Gilos",

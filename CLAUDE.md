@@ -69,9 +69,9 @@ Production'da ishlayapti: https://abdu-mini-ppa.vercel.app. Egasi Vercel'da `BOT
 
 Menyu: "Gilos" restoranining qog'oz menyusidan (rasmlardan) kiritilgan, 35 taom, 4 bo'lim; narxlar qog'oz yorliqdagi yangi narx, egasi tasdiqlagan. Taomlarda hozircha emoji (rasm yo'q). Ish vaqti (har kuni 09:00-22:00) egasi tasdiqlagan. Koordinata (39.682322, 66.924203; Samarqand, Navro'zi 187B) egasi Google Maps'dan yuborgan.
 
-Yetkazish: egasi aytgandek masofaga qarab: 3 km gacha bepul, keyin har km 2 000 so'm; summaga qarab bepul yetkazish yo'q (`freeFrom: null`). Minimal buyurtma (yetkazishda) 30 000 so'm, egasi aytgan. Menyudagi "Обслуживание 10%" yetkazish/olib ketishga qo'shilmaydi.
+Yetkazish: egasi aytgandek masofaga qarab: 3 km gacha bepul, keyin har km 2 000 so'm; summaga qarab bepul yetkazish yo'q (`freeFrom: null`). Eng uzoq masofa 15 km, minimal buyurtma (yetkazishda) 30 000 so'm; hammasini egasi tasdiqlagan. Menyudagi "Обслуживание 10%" yetkazish/olib ketishga qo'shilmaydi.
 
 Navbatdagi qadamlar (egasidan kutilmoqda):
-1. Yetkazish: eng uzoq necha km (hozir NAMUNA: 15 km).
+1. Taom rasmlari: egasi bittadan yuboradi (rasm + taom nomi). Rasmni kesib, kichraytirib (sharp, webp) `public/menu/` ga qo'ying va `menu.ts` da `image` ni yozing.
 2. "Mashhur" taomlar ro'yxati (hozir: Sho'rva, Lag'mon, Osh, Qozon kabob, Manti, Sezar).
 3. Bot nomi ("cake"), rasmi va tavsifi BotFather'da egasi tomonidan o'zgartiriladi (tavsif faqat bo'sh bo'lsa avtomatik yoziladi).
