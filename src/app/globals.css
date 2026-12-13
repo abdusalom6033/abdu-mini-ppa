@@ -290,6 +290,7 @@
 .art-emoji {
   display: block;
   line-height: 1;
+  transform: translateY(-5%);
   filter: drop-shadow(0 6px 8px rgb(60 30 10 / 25%));
 }
 

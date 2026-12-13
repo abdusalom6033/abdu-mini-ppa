@@ -10,12 +10,14 @@ interface StepperProps {
   min?: number;
   max?: number;
   size?: "md" | "sm";
+  /** Rasm ustida turganda: oq fon va soya bilan */
+  onSurface?: boolean;
   label: string;
   className?: string;
 }
 
 /** Soni o'zgartirgich: [-] 2 [+] */
-export function Stepper({ value, onChange, removable, min = 1, max = 99, size = "md", label, className }: StepperProps) {
+export function Stepper({ value, onChange, removable, min = 1, max = 99, size = "md", onSurface, label, className }: StepperProps) {
   const small = size === "sm";
   const atMin = value <= min && !removable;
   const btn = cn(
@@ -26,7 +28,7 @@ export function Stepper({ value, onChange, removable, min = 1, max = 99, size = 
     <div
       role="group"
       aria-label={label}
-      className={cn("inline-flex items-center rounded-full bg-fill p-0.5", small ? "h-9" : "h-11", className)}
+      className={cn("inline-flex items-center rounded-full p-0.5", onSurface ? "bg-surface shadow-card" : "bg-fill", small ? "h-9" : "h-11", className)}
     >
       <button
         type="button"

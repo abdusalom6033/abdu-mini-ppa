@@ -80,6 +80,27 @@ export const ProductCard = memo(function ProductCard({ item, className }: Produc
         >
           <Heart className={cn("size-[17px]", isFav ? "fill-accent text-accent" : "text-mute")} aria-hidden />
         </button>
+        {item.soldOut ? null : (
+          <div className="absolute bottom-2 right-2">
+            {simple && inCart > 0 ? (
+              <Stepper size="sm" removable onSurface value={inCart} onChange={changeSimple} label={item.name} />
+            ) : (
+              <button
+                type="button"
+                aria-label={`${item.name}: savatga qo'shish`}
+                onClick={simple ? addSimple : open}
+                className="relative grid size-10 flex-none place-items-center rounded-full bg-accent text-accent-ink shadow-float transition-transform active:scale-90"
+              >
+                <Plus className="size-5" strokeWidth={2.6} aria-hidden />
+                {inCart > 0 ? (
+                  <span className="absolute -right-1 -top-1 grid min-w-5 place-items-center rounded-full bg-ink px-1 text-[11px] font-extrabold leading-5 text-bg">
+                    {inCart}
+                  </span>
+                ) : null}
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
       <button type="button" onClick={open} className="mt-2.5 block w-full px-0.5 text-left">
@@ -89,28 +110,11 @@ export const ProductCard = memo(function ProductCard({ item, className }: Produc
         ) : null}
       </button>
 
-      <div className="mt-auto flex items-end justify-between gap-2 px-0.5 pt-2.5">
-        <div className="min-w-0 leading-tight">
-          {isFrom ? <div className="text-[11px] font-semibold text-mute">dan</div> : null}
+      <div className="mt-auto px-0.5 pt-2.5 leading-tight">
+        <span className="whitespace-nowrap">
+          {isFrom ? <span className="mr-1 text-[11px] font-semibold text-mute">dan</span> : null}
           <Price value={price} className="text-[15px]" />
-        </div>
-        {item.soldOut ? null : simple && inCart > 0 ? (
-          <Stepper size="sm" removable value={inCart} onChange={changeSimple} label={item.name} />
-        ) : (
-          <button
-            type="button"
-            aria-label={`${item.name}: savatga qo'shish`}
-            onClick={simple ? addSimple : open}
-            className="relative grid size-10 flex-none place-items-center rounded-full bg-accent text-accent-ink shadow-float transition-transform active:scale-90"
-          >
-            <Plus className="size-5" strokeWidth={2.6} aria-hidden />
-            {inCart > 0 ? (
-              <span className="absolute -right-1 -top-1 grid min-w-5 place-items-center rounded-full bg-ink px-1 text-[11px] font-extrabold leading-5 text-bg">
-                {inCart}
-              </span>
-            ) : null}
-          </button>
-        )}
+        </span>
       </div>
     </article>
   );
