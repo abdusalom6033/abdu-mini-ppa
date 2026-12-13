@@ -141,7 +141,7 @@ export function CheckoutView() {
         }
         setSubmitting(false);
         haptic.warning();
-        toast.error("To'lov amalga oshmadi. Buyurtma kafega yuborilmadi: yana urinib ko'ring yoki naqd pulni tanlang.");
+        toast.error("To'lov amalga oshmadi, buyurtma qabul qilinmadi. Yana urinib ko'ring yoki naqd pulni tanlang.");
         return;
       }
       paid = status === "paid";
@@ -431,7 +431,7 @@ export function CheckoutView() {
                   onChange={(e) => patch({ phone: maskUzPhone(e.target.value) })}
                   placeholder="+998 90 123 45 67"
                   autoComplete="tel"
-                  enterKeyHint="next"
+                  enterKeyHint="done"
                   aria-invalid={!!visible("phone")}
                   aria-describedby={visible("phone") ? "phone-error" : undefined}
                 />
