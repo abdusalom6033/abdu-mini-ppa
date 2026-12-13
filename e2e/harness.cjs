@@ -56,6 +56,7 @@ async function startStack(extraEnv = {}) {
       TELEGRAM_API_BASE: `http://127.0.0.1:${MOCK_PORT}`,
       APP_URL: BASE,
       NEXT_TELEMETRY_DISABLED: "1",
+      ORDER_RATE_LIMIT: "0",
       ...extraEnv,
     },
     stdio: ["ignore", "pipe", "pipe"],
@@ -69,7 +70,9 @@ async function startStack(extraEnv = {}) {
     base: BASE,
     log: () => log,
     async stop() {
+      const exited = new Promise((resolve) => server.once("exit", resolve));
       server.kill("SIGTERM");
+      await Promise.race([exited, new Promise((r) => setTimeout(r, 5000))]);
       await mock.close();
     },
   };

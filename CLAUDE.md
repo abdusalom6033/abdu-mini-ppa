@@ -55,7 +55,7 @@ O'zgartirgach: `npm run check`, keyin deploy tartibi.
 - Commit xabarlarida va kodda model nomi yozilmaydi. PR faqat egasi so'ragandagina ochiladi.
 
 ## Holat
-Ilova qurilgan va sinalgan: `npm run check` yashil (13 fayl, 200+ unit test), `npm run e2e` yashil (36 sinov). Hozir NAMUNA kafe ("Sweet Cakes", tort menyusi) va namuna telefon/manzil/koordinata turibdi. Production'ga hali chiqarilmagan.
+Ilova qurilgan va sinalgan: `npm run check` yashil (14 fayl, 200+ unit test), `npm run e2e` yashil (37 sinov). Hozir NAMUNA kafe ("Sweet Cakes", tort menyusi) va namuna telefon/manzil/koordinata turibdi. Production'ga hali chiqarilmagan.
 
 Navbatdagi qadamlar (egasi "tayyor" deb yozgach):
 1. Egasidan olingan haqiqiy kafe ma'lumotlari va menyu bilan `src/data/config.ts`, `src/data/menu.ts` ni almashtiring.

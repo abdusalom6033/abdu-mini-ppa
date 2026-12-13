@@ -1,14 +1,25 @@
+import { serverEnv } from "@/server/env";
 import { authenticate, fail, httpErrorResponse, json, orderDeps, readJson } from "@/server/http";
 import { OrderError, placeOrder } from "@/server/place-order";
+import { createLimiter } from "@/server/rate-limit";
 import { orderSchema } from "@/server/schemas";
 import { botFromEnv } from "@/server/telegram";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+const TEN_MINUTES = 10 * 60_000;
+const limiter = createLimiter(serverEnv.orderRateLimit(), TEN_MINUTES);
+
 export async function POST(request: Request) {
   const auth = authenticate(request);
   if (!auth.ok) return auth.response;
+
+  const allowed = limiter.check(`u${auth.user.id}`, Date.now());
+  if (!allowed.ok) {
+    const minutes = Math.max(1, Math.ceil(allowed.retryAfterMs / 60_000));
+    return fail(429, "rate_limited", `Juda ko'p urinish bo'ldi. ${minutes} daqiqadan keyin qayta urinib ko'ring yoki kafe bilan bog'laning.`);
+  }
 
   let body: unknown;
   try {

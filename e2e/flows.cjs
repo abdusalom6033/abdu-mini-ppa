@@ -856,6 +856,29 @@ async function uiTests() {
   });
 }
 
+// ------------------------------------------------------------------ 3) tezlik cheklovi (alohida server nusxasi)
+
+async function rateLimitTests() {
+  console.log("\nServer: tezlik cheklovi (10 daqiqada 3 ta buyurtma)");
+
+  await test("bir foydalanuvchi limitdan oshsa 429, boshqasiga ta'sir qilmaydi", async () => {
+    for (let i = 1; i <= 3; i++) {
+      const ok = await postOrder(pickupOrder());
+      assert.equal(ok.status, 200, `${i}-buyurtma: ${JSON.stringify(ok.json)}`);
+    }
+    const blocked = await postOrder(pickupOrder());
+    assert.equal(blocked.status, 429);
+    assert.equal(blocked.json.code, "rate_limited");
+    assert.match(blocked.json.message, /daqiqadan keyin/);
+    assert.equal(adminOrders().length, 3, "limitdan oshgan buyurtma kafega yetib bordi");
+    const other = await postOrder(pickupOrder(), authHeaders({ ...USER, id: 888002 }));
+    assert.equal(other.status, 200, "boshqa foydalanuvchi bloklanib qoldi");
+    // tasdiqlanmagan so'rovlar limitni yemaydi
+    for (let i = 0; i < 5; i++) await postOrder(pickupOrder(), { "content-type": "application/json" });
+    assert.equal((await postOrder(pickupOrder(), authHeaders({ ...USER, id: 888002 }))).status, 200);
+  });
+}
+
 // ------------------------------------------------------------------ ishga tushirish
 
 async function main() {
@@ -866,6 +889,12 @@ async function main() {
     await uiTests();
   } finally {
     await browser.close();
+    await stack.stop();
+  }
+  stack = await startStack({ ORDER_RATE_LIMIT: "3" });
+  try {
+    await rateLimitTests();
+  } finally {
     await stack.stop();
   }
   const failed = results.filter((r) => !r.ok);

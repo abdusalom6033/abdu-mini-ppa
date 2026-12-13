@@ -21,6 +21,13 @@ export const serverEnv = {
   /** Faqat testlarda: haqiqiy Telegram o'rniga soxta server */
   apiBase: (): string => clean(process.env.TELEGRAM_API_BASE) || "https://api.telegram.org",
 
+  /** Bir foydalanuvchi 10 daqiqada nechta buyurtma yubora oladi (0 = cheklov yo'q). Standart: 8 */
+  orderRateLimit: (): number => {
+    const raw = clean(process.env.ORDER_RATE_LIMIT);
+    const n = Number(raw);
+    return raw !== "" && Number.isInteger(n) && n >= 0 && n <= 10_000 ? n : 8;
+  },
+
   /** Ilovaning production manzili (https://...), oxirida slashsiz */
   appUrl: (): string => {
     const explicit = clean(process.env.APP_URL);
