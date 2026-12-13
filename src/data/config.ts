@@ -14,6 +14,7 @@ function everyDay(hours: DayHours | null): Record<Weekday, DayHours | null> {
 export const cafe: CafeConfig = {
   name: "Sweet Cakes",
   tagline: "Tort va shirinliklar",
+  emoji: "🍰",
   phone: "+998901234567",
   address: "Toshkent shahri, Amir Temur shoh ko'chasi",
   location: { lat: 41.311081, lng: 69.240562 },

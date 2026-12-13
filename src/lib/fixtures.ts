@@ -4,6 +4,7 @@ import type { CafeConfig, Menu } from "./types";
 export const testCafe: CafeConfig = {
   name: "Test Cafe",
   tagline: "Test",
+  emoji: "🍰",
   phone: "+998901112233",
   address: "Test manzil",
   location: { lat: 41.311081, lng: 69.240562 },

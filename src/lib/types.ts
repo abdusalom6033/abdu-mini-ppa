@@ -92,6 +92,8 @@ export interface DeliveryTier {
 export interface CafeConfig {
   name: string;
   tagline: string;
+  /** Logo o'rnida ko'rinadigan belgi (rasm yo'q bo'lganda) */
+  emoji: string;
   phone: string;
   address: string;
   /** Xaritada ochish uchun havola (ixtiyoriy). Bo'lmasa koordinatadan yasaladi. */

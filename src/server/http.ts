@@ -1,14 +1,11 @@
 // API yo'llari uchun umumiy yordamchilar.
 import { cafe } from "@/data/config";
-import { menu } from "@/data/menu";
-import { indexMenu } from "@/lib/pricing";
+import { menuIndex } from "@/data/menu-index";
 import { verifyInitData, type TgWebUser } from "./auth";
 import { serverEnv } from "./env";
 import type { OrderDeps } from "./place-order";
 import type { Bot } from "./telegram";
 import type { WebhookDeps } from "./webhook";
-
-export const menuIndex = indexMenu(menu);
 
 export function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
