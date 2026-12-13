@@ -22,6 +22,7 @@ export const cafe: CafeConfig = {
   address: "Samarqand sh., Navro'zi ko'chasi, 187B (mo'ljal: Vokzal, Kishmishka)",
   location: { lat: 39.682322, lng: 66.924203 },
   botUsername: "sweet_cakesdd_bot",
+  botName: "Gilos", // Telegram'dagi bot nomi (deploy paytida o'rnatiladi)
   utcOffsetMinutes: 300, // O'zbekiston (Samarqand ham): UTC+5, yozgi/qishki vaqt yo'q
   hours: everyDay({ open: "09:00", close: "22:00" }),
   delivery: {

@@ -43,7 +43,7 @@ Izohlar:
 ## Menyu va ma'lumotlarni o'zgartirish
 Egasi admin panelsiz ishlaydi: menyu, narx, ish vaqti, yetkazish narxi o'zgarsa, u sizga yozadi. O'zgartiriladigan fayllar:
 - `src/data/menu.ts`: kategoriyalar, taomlar, o'lcham/qo'shimchalar (fayl boshidagi izohga qarang)
-- `src/data/config.ts`: kafe nomi, telefon, manzil, koordinata, ish vaqti, yetkazish narxi (`delivery.pricing`: bepul km, har km narxi, eng uzoq km), minimal buyurtma, limitlar
+- `src/data/config.ts`: kafe nomi, bot nomi (`botName`), telefon, manzil, koordinata, ish vaqti, yetkazish narxi (`delivery.pricing`: bepul km, har km narxi, eng uzoq km), minimal buyurtma, limitlar
 - `public/menu/`: taom rasmlari (fayl nomini o'zgartirib yuklang, shunda keshda eskisi qolmaydi; `menu.ts` da `image: "/menu/nom-v2.webp"`)
 O'zgartirgach: `npm run check`, keyin deploy tartibi (push = production deploy).
 
@@ -63,7 +63,7 @@ O'zgartirgach: `npm run check`, keyin deploy tartibi (push = production deploy).
 - Commit xabarlarida va kodda model nomi yozilmaydi. PR faqat egasi so'ragandagina ochiladi.
 
 ## Holat
-Ilova qurilgan va sinalgan: `npm run check` yashil (15 fayl, 220 unit test), `npm run e2e` yashil (37 sinov; e2e haqiqiy menyudagi taomlarga bog'langan: Sezar, Grek salati, Osh, Barra go'sht, Bulyon (Bulyon 15 000 minimal summadan kichik bo'lishi kerak). Menyu o'zgarsa e2e ni ham moslang. Sinov nuqtalari kafe koordinatasiga nisbatan olinadi, lekin yetkazish narxlari (3 km bepul, har km 2 000) e2e da yozilgan: `config.ts` dagi narx o'zgarsa `e2e/flows.cjs` dagi summalarni ham moslang).
+Ilova qurilgan va sinalgan: `npm run check` yashil (15 fayl, 222 unit test), `npm run e2e` yashil (37 sinov; e2e haqiqiy menyudagi taomlarga bog'langan: Sezar, Grek salati, Osh, Barra go'sht, Bulyon (Bulyon 15 000 minimal summadan kichik bo'lishi kerak). Menyu o'zgarsa e2e ni ham moslang. Sinov nuqtalari kafe koordinatasiga nisbatan olinadi, lekin yetkazish narxlari (3 km bepul, har km 2 000) e2e da yozilgan: `config.ts` dagi narx o'zgarsa `e2e/flows.cjs` dagi summalarni ham moslang).
 
 Production'da ishlayapti: https://abdu-mini-ppa.vercel.app. Egasi Vercel'da `BOT_TOKEN` va `ADMIN_CHAT_ID` ni kiritgan (`/api/health`: `botToken`, `adminChatId`, `ordersEnabled` = true). Birinchi `BOT_TOKEN` noto'g'ri edi (build logida `getMe: 401`), almashtirilgach qayta deploy qilindi; botning `/start` ga javobi egasi tomonidan hali tasdiqlanmagan.
 
@@ -74,4 +74,4 @@ Yetkazish: egasi aytgandek masofaga qarab: 3 km gacha bepul, keyin har km 2 000 
 Navbatdagi qadamlar (egasidan kutilmoqda):
 1. Taom rasmlari: egasi bittadan yuboradi (rasm + taom nomi). Rasmni kesib, kichraytirib (sharp, webp) `public/menu/` ga qo'ying va `menu.ts` da `image` ni yozing.
 2. "Mashhur" taomlar ro'yxati (hozir: Sho'rva, Lag'mon, Osh, Qozon kabob, Manti, Sezar).
-3. Bot nomi ("cake"), rasmi va tavsifi BotFather'da egasi tomonidan o'zgartiriladi (tavsif bo'sh bo'lsa yoki avval avtomatik yozilgan eski matn bo'lsa, production build'da yangilanadi; egasi yozgan matnga tegilmaydi).
+3. Bot rasmi BotFather'da egasi tomonidan qo'yiladi. Bot nomi `config.ts` dagi `botName` ("Gilos") dan production build'da o'rnatiladi (BotFather'da o'zgartirilsa ham keyingi deploy'da qaytadi; nomni o'zgartirish kerak bo'lsa `botName` ni o'zgartiring). Tavsif bo'sh bo'lsa yoki avval avtomatik yozilgan eski matn bo'lsa yangilanadi; egasi yozgan matnga tegilmaydi. Bot manzili (@sweet_cakesdd_bot) o'zgarmaydi; egasi hozircha yangi bot ochishni xohlamadi.

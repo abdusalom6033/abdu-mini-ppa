@@ -63,6 +63,16 @@ export async function runTelegramSetup(opts: {
     });
   });
 
+  const botName = cafe.botName?.trim().slice(0, 64);
+  if (botName) {
+    await run(steps, "Bot nomi", async () => {
+      const current = await bot.call<{ name?: string } | undefined>("getMyName");
+      if (current?.name === botName) return "o'zgarishsiz";
+      await bot.call("setMyName", { name: botName });
+      return `o'rnatildi: ${botName}`;
+    });
+  }
+
   await run(steps, "Bot tavsifi", async () => {
     // Egasi BotFather'da o'zi yozgan tavsifni bosib ketmaymiz: bo'sh bo'lsa yoki avval o'zimiz yozgan
     // (lekin eskirgan, masalan kafe nomi o'zgargan) bo'lsagina yozamiz.

@@ -23,6 +23,7 @@ describe("runTelegramSetup", () => {
   it("webhook, buyruq, menyu tugmasi va tavsifni o'rnatadi", async () => {
     const f = fakeBot({
       getMe: { id: 1, username: "kafe_bot" },
+      getMyName: { name: "cake" },
       getMyShortDescription: { short_description: "" },
       getMyDescription: { description: "" },
     });
@@ -33,6 +34,8 @@ describe("runTelegramSetup", () => {
       "setWebhook",
       "setMyCommands",
       "setChatMenuButton",
+      "getMyName",
+      "setMyName",
       "getMyShortDescription",
       "setMyShortDescription",
       "getMyDescription",
@@ -74,6 +77,25 @@ describe("runTelegramSetup", () => {
     expect(long).toBe(autoDescription(cafe));
     expect(String(long)).toContain(cafe.name);
     expect(String(long)).not.toContain("Sweet Cakes");
+  });
+
+  it("bot nomi: config dagi botName ga o'rnatiladi, bir xil bo'lsa qayta yozilmaydi", async () => {
+    const f = fakeBot({ getMe: { id: 1, username: "kafe_bot" }, getMyName: { name: "cake" } });
+    const steps = await runTelegramSetup(opts(f.bot));
+    expect(f.calls.find((c) => c.method === "setMyName")?.params).toEqual({ name: cafe.botName });
+    expect(steps.find((s) => s.step === "Bot nomi")).toMatchObject({ ok: true, detail: `o'rnatildi: ${cafe.botName}` });
+
+    const same = fakeBot({ getMe: { id: 1, username: "kafe_bot" }, getMyName: { name: cafe.botName } });
+    const steps2 = await runTelegramSetup(opts(same.bot));
+    expect(same.methods()).not.toContain("setMyName");
+    expect(steps2.find((s) => s.step === "Bot nomi")?.detail).toBe("o'zgarishsiz");
+  });
+
+  it("botName berilmasa nomga tegilmaydi", async () => {
+    const f = fakeBot({ getMe: { id: 1, username: "kafe_bot" } });
+    await runTelegramSetup({ ...opts(f.bot), cafe: { ...cafe, botName: undefined } });
+    expect(f.methods()).not.toContain("getMyName");
+    expect(f.methods()).not.toContain("setMyName");
   });
 
   it("o'zi yozgan tavsif allaqachon to'g'ri bo'lsa qayta yozmaydi", async () => {

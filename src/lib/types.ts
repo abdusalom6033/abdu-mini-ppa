@@ -110,6 +110,11 @@ export interface CafeConfig {
   mapUrl?: string;
   location: LatLng;
   botUsername: string;
+  /**
+   * Telegram'da ko'rinadigan bot nomi. Berilsa, production build'da bot nomi shunga o'rnatiladi
+   * (BotFather'da boshqacha nom qo'yilsa, keyingi deploy'da yana shu nomga qaytadi). Berilmasa nomga tegilmaydi.
+   */
+  botName?: string;
   /** UTC dan farq (daqiqa). Toshkent = 300. */
   utcOffsetMinutes: number;
   hours: Record<Weekday, DayHours | null>;
