@@ -28,6 +28,9 @@ Kalitlar hech qachon chatga yozdirilmaydi, repoga yozilmaydi, konsolga chiqarilm
 - `BOT_TOKEN`, `PAYME_PROVIDER_TOKEN`, `CLICK_PROVIDER_TOKEN`: egasi o'zi Vercel panelida (Project, Settings, Environment Variables) kiritadi. Biz ularni ko'rmaymiz.
 - `ADMIN_CHAT_ID` (maxfiy emas) va `SETUP_KEY` (o'zimiz yaratamiz): `vercel env add` orqali qo'yiladi.
 
+## Egasidan kelgan ma'lumotlar (maxfiy emas)
+- Bot username: `@sweet_cakesdd_bot` (bot nomiga qaraganda tort/shirinliklar kafesi bo'lishi mumkin; namuna menyu shunga yaqin yozilgan, real menyu kelgach almashtiriladi)
+
 ## Egasidan kutilayotgan ma'lumotlar (hali kelmagan bo'lsa shu yerda qoladi)
 - Vercel hisobi va token (xavfsiz karta orqali)
 - Telegram bot (BotFather), bot username
